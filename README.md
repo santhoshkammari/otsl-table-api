@@ -2,7 +2,9 @@
 
 Agentic table-structure extraction behind one HTTP endpoint. Send a table crop, get OTSL
 (arXiv:2305.03393) back. Runs against any OpenAI-compatible chat server (vLLM, TGI,
-llama.cpp, …); Python standard library only, no dependencies.
+llama.cpp, …). FastAPI + uvicorn; extraction logic itself is dependency-free Python.
+
+Interactive docs at `/docs` (auto-generated OpenAPI).
 
 ## What it does
 
@@ -19,8 +21,9 @@ llama.cpp, …); Python standard library only, no dependencies.
 
 Two moving parts, both small:
 
-- **HTTP layer** — `server.py`, stdlib `ThreadingHTTPServer`. Parses the three input
-  modes, resolves the model (env or per-request override), runs the loop, serialises.
+- **HTTP layer** — `server.py`, FastAPI on uvicorn. Parses the three input
+  modes, resolves the model (env or per-request override), runs the loop on a
+  worker thread, serialises.
 - **Validator** — `otsl_rules.py`, a pure function implementing the OTSL syntax rules of
   the paper (vocabulary, rectangular grid, `nl` row terminators, backward-looking merge
   neighbours, `fcel`/`ecel` text rules). Exposed to the model as the `validate_otsl`
@@ -53,9 +56,10 @@ intermediate draft is returned only if it passes the validator, otherwise `422`.
 ## Quick start
 
 ```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 export OTSL_BASE_URL=https://llm.internal/v1   # any OpenAI-compatible server
 export OTSL_MODEL_ID=some-model               # optional; auto-detected from /models
-python3 server.py                             # listens on 0.0.0.0:8097
+.venv/bin/python server.py                     # listens on 0.0.0.0:8097, docs at /docs
 ```
 
 Container:
@@ -169,12 +173,13 @@ complex merged/faint-rule tables often stay at `422` with a best-effort draft.
 ## Repository layout
 
 ```
-server.py          HTTP layer + agent loop
+server.py          HTTP layer (FastAPI) + agent loop
 otsl_rules.py      OTSL syntax validation (pure function)
+requirements.txt   fastapi + uvicorn
 tests/             validator unit tests (python3 -m unittest discover -s tests)
-bench/             benchmark harness + result reports (bench/results/)
+bench/             benchmark harness + result reports (bench/results/) + sample data
 docs/              architecture + agent-loop diagrams (svg render, drawio source)
-Dockerfile         minimal image (stdlib only)
+Dockerfile         minimal image
 ```
 
 ## License

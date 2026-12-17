@@ -14,7 +14,7 @@
 
   <!-- server container -->
   <rect x="210" y="60" width="450" height="300" rx="8" fill="#ffffff" stroke="#8c959f" stroke-dasharray="4 3"/>
-  <text x="228" y="84" font-size="13" font-weight="bold" fill="#24292f">otsl-table-api (stdlib, no deps)</text>
+  <text x="228" y="84" font-size="13" font-weight="bold" fill="#24292f">otsl-table-api (FastAPI)</text>
 
   <rect x="235" y="100" width="180" height="60" rx="6" fill="#f6f8fa" stroke="#57606a"/>
   <text x="325" y="125" font-size="13" fill="#24292f" text-anchor="middle">HTTP handler</text>

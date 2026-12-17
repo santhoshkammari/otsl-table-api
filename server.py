@@ -1,25 +1,28 @@
 #!/usr/bin/env python3
-"""Agentic OTSL table-structure extraction service.
+"""Agentic OTSL table-structure extraction service (FastAPI).
 
 POST /agentic-table-extraction accepts a table crop (base64 string, file path, or
 raw image bytes) and returns its structure as OTSL (arXiv:2305.03393). The agent
 loop runs against any OpenAI-compatible chat endpoint (vLLM, TGI, llama.cpp, ...):
 a one-shot draft, then a local OTSL syntax validator checks it, reported errors
 are fed back (with the validate_otsl tool available) until the draft validates,
-then a visual re-examination pass confirms grid and transcription. Standard
-library only; no other dependencies.
+then a visual re-examination pass confirms grid and transcription.
+
+Interactive API docs: http://host:port/docs (FastAPI auto-generated).
 
 Environment configuration (nothing is hardcoded; all of it is input-time changeable):
   OTSL_BASE_URL    required  OpenAI-compatible base URL, e.g. https://host/v1
   OTSL_API_KEY    optional  bearer token sent to the chat endpoint
   OTSL_MODEL_ID   optional  model id; when unset it is auto-detected from {base}/models
   OTSL_MAX_STEPS  optional  agent loop budget, default 6
-  OTSL_MAX_TOKENS optional  per-call completion cap, default 8192
+  OTSL_MAX_TOKENS optional  per-call completion cap, default 16384
   OTSL_TEMPERATURE optional  sampling temperature, default 0 (greedy)
   OTSL_THINKING   optional  "1" asks the server for reasoning tokens, default "0"
   OTSL_HOST       optional  listen address, default 0.0.0.0
   OTSL_PORT       optional  listen port, default 8097
 A request may also override the model per call with {"model": "<id>"}.
+
+Dependencies: fastapi, uvicorn (pip install -r requirements.txt).
 """
 import base64
 import json
@@ -29,7 +32,11 @@ import re
 import sys
 import time
 import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import uvicorn
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 from otsl_rules import check as validate_table
 
@@ -51,6 +58,10 @@ TOOLS = [{"type": "function", "function": {
                    "Call it before answering.",
     "parameters": {"type": "object", "properties": {"json": {"type": "object"}},
                   "required": ["json"]}}}]
+
+DRAFT_PROMPT = """This image is a crop of one table from an Indian tender/PQC document. Output the table structure as OTSL (Optimized Table Tokenization, arXiv:2305.03393). Reply with ONLY a JSON object:
+{"cols": <grid column count>, "rows": <grid row count>, "cells": [{"token": "fcel|ecel|lcel|ucel|xcel|nl", "text": "<cell content, empty string if none>"}]}
+Tokens: fcel = cell with content starting a grid row; ecel = empty cell in a row; lcel = position covered by a horizontal merge (look left); ucel = position covered by a vertical merge (look up); xcel = 2-D merged span covering its whole area; nl = end-of-row marker. List cells in reading order (left to right, top to bottom): every row lists exactly cols entries — one per grid position, merged positions included as lcel/ucel/xcel — followed by exactly one {"token": "nl", "text": ""} entry. Transcribe every visible text verbatim, including Hindi/Devanagari. No prose, no markdown fence."""
 
 
 def env(name, default=None):
@@ -92,6 +103,16 @@ def chat(messages, model, with_tools=True):
         return json.load(r)["choices"][0]["message"]
 
 
+def extract_json(text):
+    m = re.search(r"\{.*\}", text or "", re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(0))
+    except ValueError:
+        return repair_json(m.group(0))
+
+
 def repair_json(text):
     """Salvage truncated JSON: cut back to the last complete '}' and close open
     containers. Returns parsed object or None."""
@@ -129,16 +150,6 @@ def repair_json(text):
     return None
 
 
-def extract_json(text):
-    m = re.search(r"\{.*\}", text or "", re.S)
-    if not m:
-        return None
-    try:
-        return json.loads(m.group(0))
-    except ValueError:
-        return repair_json(m.group(0))
-
-
 def reexamine(image_b64, draft, model):
     """Visual re-examination: re-read the image against the draft, return corrected JSON."""
     messages = [
@@ -154,11 +165,6 @@ def reexamine(image_b64, draft, model):
             "same JSON object."},
     ]
     return extract_json(chat(messages, model, with_tools=False).get("content"))
-
-
-DRAFT_PROMPT = """This image is a crop of one table from an Indian tender/PQC document. Output the table structure as OTSL (Optimized Table Tokenization, arXiv:2305.03393). Reply with ONLY a JSON object:
-{"cols": <grid column count>, "rows": <grid row count>, "cells": [{"token": "fcel|ecel|lcel|ucel|xcel|nl", "text": "<cell content, empty string if none>"}]}
-Tokens: fcel = cell with content starting a grid row; ecel = empty cell in a row; lcel = position covered by a horizontal merge (look left); ucel = position covered by a vertical merge (look up); xcel = 2-D merged span covering its whole area; nl = end-of-row marker. List cells in reading order (left to right, top to bottom): every row lists exactly cols entries — one per grid position, merged positions included as lcel/ucel/xcel — followed by exactly one {"token": "nl", "text": ""} entry. Transcribe every visible text verbatim, including Hindi/Devanagari. No prose, no markdown fence."""
 
 
 def one_shot_draft(image_b64, model):
@@ -258,7 +264,7 @@ def extract_table(image_b64, model):
 
 
 def load_image(body, content_type):
-    """Return (base64, model_override, source_label) or (None, error)."""
+    """Return (base64, model_override, source_label) or (None, error, None)."""
     if content_type and content_type.startswith("image/"):
         return base64.b64encode(body).decode(), None, "bytes"
     try:
@@ -282,48 +288,41 @@ def load_image(body, content_type):
         return None, "not a base64 string nor an existing path", None
 
 
-class Handler(BaseHTTPRequestHandler):
-    server_version = "otsl-table-api/1.0"
+def handle_extraction(body, content_type):
+    image_b64, model_override, source = load_image(body, content_type)
+    if image_b64 is None:
+        return JSONResponse(status_code=400, content={"ok": False, "error": model_override})
+    started = time.monotonic()
+    try:
+        model = resolve_model(model_override)
+        out = extract_table(image_b64, model)
+    except Exception as exc:  # endpoint unreachable, bad key, etc.
+        return JSONResponse(status_code=502, content={"ok": False, "error": str(exc)[:300]})
+    table = out["table"] or {}
+    return JSONResponse(status_code=200 if out["ok"] else 422, content={
+        "ok": out["ok"], "cols": table.get("cols"), "rows": table.get("rows"),
+        "cells": table.get("cells"),
+        "meta": {"model": model, "steps": out["steps"], "image_src": source,
+                 "elapsed_ms": int((time.monotonic() - started) * 1000),
+                 "errors": out["errors"][:5]}})
 
-    def send_json(self, code, payload):
-        data = json.dumps(payload, ensure_ascii=False).encode()
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
 
-    def do_GET(self):
-        if self.path == "/health":
-            self.send_json(200, {"ok": True,
-                                 "base_url": env("OTSL_BASE_URL"),
-                                 "model": env("OTSL_MODEL_ID") or "auto-detect"})
-        else:
-            self.send_json(404, {"ok": False, "error": "not found"})
+app = FastAPI(title="otsl-table-api", version="1.1.0",
+              description="Agentic OTSL table-structure extraction (arXiv:2305.03393) "
+                          "against any OpenAI-compatible chat server.")
 
-    def do_POST(self):
-        if self.path != "/agentic-table-extraction":
-            return self.send_json(404, {"ok": False, "error": "not found"})
-        body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        image_b64, model_override, source = load_image(body, self.headers.get("Content-Type"))
-        if image_b64 is None:
-            return self.send_json(400, {"ok": False, "error": model_override})
-        started = time.monotonic()
-        try:
-            model = resolve_model(model_override)
-            out = extract_table(image_b64, model)
-        except Exception as exc:  # endpoint unreachable, bad key, etc.
-            return self.send_json(502, {"ok": False, "error": str(exc)[:300]})
-        table = out["table"] or {}
-        self.send_json(200 if out["ok"] else 422, {
-            "ok": out["ok"], "cols": table.get("cols"), "rows": table.get("rows"),
-            "cells": table.get("cells"),
-            "meta": {"model": model, "steps": out["steps"], "image_src": source,
-                     "elapsed_ms": int((time.monotonic() - started) * 1000),
-                     "errors": out["errors"][:5]}})
 
-    def log_message(self, fmt, *args):
-        sys.stderr.write("%s %s\n" % (self.address_string(), fmt % args))
+@app.get("/health")
+def health():
+    return {"ok": True, "base_url": env("OTSL_BASE_URL"),
+            "model": env("OTSL_MODEL_ID") or "auto-detect"}
+
+
+@app.post("/agentic-table-extraction")
+async def agentic_table_extraction(request: Request):
+    body = await request.body()
+    return await run_in_threadpool(handle_extraction, body,
+                                  request.headers.get("content-type"))
 
 
 def main():
@@ -332,7 +331,7 @@ def main():
     host, port = env("OTSL_HOST", "0.0.0.0"), int(env("OTSL_PORT", "8097"))
     print("otsl-table-api listening on %s:%d -> %s" % (host, port, env("OTSL_BASE_URL")),
           flush=True)
-    ThreadingHTTPServer((host, port), Handler).serve_forever()
+    uvicorn.run(app, host=host, port=port)
 
 
 if __name__ == "__main__":

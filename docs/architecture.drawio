@@ -7,7 +7,7 @@
         <mxCell id="client" value="Client&#10;base64 / path / bytes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f8fa;strokeColor=#57606a;" vertex="1" parent="1">
           <mxGeometry x="20" y="170" width="130" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="server" value="otsl-table-api (stdlib, no deps)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8c959f;dashed=1;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="server" value="otsl-table-api (FastAPI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8c959f;dashed=1;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="210" y="60" width="450" height="300" as="geometry" />
         </mxCell>
         <mxCell id="handler" value="HTTP handler&#10;/agentic-table-extraction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f8fa;strokeColor=#57606a;" vertex="1" parent="1">
