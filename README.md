@@ -1,0 +1,142 @@
+# otsl-table-api
+
+Agentic table-structure extraction behind one HTTP endpoint. Send a table crop, get OTSL
+(arXiv:2305.03393) back. Runs against any OpenAI-compatible chat server (vLLM, TGI,
+llama.cpp, …); Python standard library only, no dependencies.
+
+## What it does
+
+- `POST /agentic-table-extraction` accepts a table crop as a base64 string, a file path,
+  or raw image bytes.
+- An agent loop runs on the configured model: draft → local OTSL syntax validator (called
+  by the model as a tool) → error feedback → revision → visual re-examination pass.
+- Returns `{"cols", "rows", "cells"}`. If the loop never produces a syntactically valid
+  table it answers `422` with `ok: false` and the last validator errors — never a guess.
+
+## Architecture
+
+![Architecture](docs/architecture.svg)
+
+Two moving parts, both small:
+
+- **HTTP layer** — `server.py`, stdlib `ThreadingHTTPServer`. Parses the three input
+  modes, resolves the model (env or per-request override), runs the loop, serialises.
+- **Validator** — `otsl_rules.py`, a pure function implementing the OTSL syntax rules of
+  the paper (vocabulary, rectangular grid, `nl` row terminators, backward-looking merge
+  neighbours, `fcel`/`ecel` text rules). Exposed to the model as the `validate_otsl`
+  tool; its error list is what drives self-correction.
+
+Connection settings (base URL, API key, model id, loop budget, temperature, thinking,
+listen address) all come from the environment — see [Configuration](#configuration).
+Draw.io source of the diagram: `docs/architecture.drawio`.
+
+## Agent loop
+
+![Agent loop](docs/agent-loop.svg)
+
+1. Request arrives; image is attached to the first user message.
+2. Model replies with a `tool_calls` draft or final content.
+3. `validate_otsl` runs locally; `{valid, errors}` goes back as a tool result.
+4. Invalid draft → the error list is appended as a user message and the model revises.
+5. Valid final JSON → one visual re-examination round re-reads the image against the
+   draft (grid count, merges, verbatim text) and may correct it.
+6. Response is emitted; `meta` carries model, step count, input source, remaining errors.
+
+The loop budget (`OTSL_MAX_STEPS`, default 6) bounds the cost; on exhaustion a validated
+intermediate draft is returned only if it passes the validator, otherwise `422`.
+
+## Quick start
+
+```bash
+export OTSL_BASE_URL=https://llm.internal/v1   # any OpenAI-compatible server
+export OTSL_MODEL_ID=some-model               # optional; auto-detected from /models
+python3 server.py                             # listens on 0.0.0.0:8097
+```
+
+Container:
+
+```bash
+docker build -t otsl-table-api .
+docker run -e OTSL_BASE_URL=https://llm.internal/v1 -p 8097:8097 otsl-table-api
+```
+
+## API
+
+| endpoint | method | body |
+|---|---|---|
+| `/agentic-table-extraction` | POST | JSON `{"image": "<base64 or path>", "model": "<optional override>"}`, or raw bytes with `Content-Type: image/*` |
+| `/health` | GET | — |
+
+```bash
+# path
+curl -s localhost:8097/agentic-table-extraction \
+     -H 'Content-Type: application/json' \
+     -d '{"image": "/data/tables/page_1_table_1.jpeg"}'
+
+# base64
+curl -s localhost:8097/agentic-table-extraction \
+     -H 'Content-Type: application/json' \
+     -d "{\"image\": \"$(base64 -w0 page_1_table_1.jpeg)\"}"
+
+# raw bytes
+curl -s localhost:8097/agentic-table-extraction \
+     -H 'Content-Type: image/jpeg' --data-binary @page_1_table_1.jpeg
+```
+
+Response (`200`):
+
+```json
+{
+  "ok": true,
+  "cols": 3,
+  "rows": 9,
+  "cells": [{"token": "fcel", "text": "Clause"}, {"token": "nl", "text": ""}],
+  "meta": {"model": "some-model", "steps": 3, "image_src": "path", "errors": []}
+}
+```
+
+## Configuration
+
+| variable | default | meaning |
+|---|---|---|
+| `OTSL_BASE_URL` | — (required) | OpenAI-compatible base URL |
+| `OTSL_API_KEY` | unset | bearer token for the chat endpoint |
+| `OTSL_MODEL_ID` | auto-detect | model id; unset ⇒ first id from `{base}/models` |
+| `OTSL_MAX_STEPS` | 6 | agent loop budget |
+| `OTSL_MAX_TOKENS` | 8192 | per-call completion cap |
+| `OTSL_TEMPERATURE` | 0 | sampling temperature |
+| `OTSL_THINKING` | 0 | `1` requests reasoning tokens when the server supports them |
+| `OTSL_HOST` / `OTSL_PORT` | `0.0.0.0` / `8097` | listen address |
+
+Per-request model override: add `"model": "<id>"` to the JSON body.
+
+## Validation rules
+
+From *Optimized Table Tokenization for Table Structure Recognition*
+(Lysak et al., ICDAR 2023, arXiv:2305.03393):
+
+- vocabulary `{fcel, ecel, lcel, ucel, xcel, nl}`
+- rectangular grid: `rows` nl-terminated rows of exactly `cols` entries
+- row 0 carries no `ucel`/`xcel`; column 0 carries no `lcel`/`xcel` (`ucel` allowed)
+- `lcel` left-neighbour in `{lcel, fcel, ecel}`; `ucel` up-neighbour in
+  `{ucel, fcel, ecel}`; `xcel` neighbours as per rule 3 of the paper
+- `fcel` carries text, `ecel` carries none
+
+## Limitations
+
+- Syntax is guaranteed; semantic accuracy (grid count, transcription) is bounded by the
+  configured model's vision on degraded scans. Treat output as a draft to review.
+- One table crop per request; no streaming; no batching.
+
+## Repository layout
+
+```
+server.py          HTTP layer + agent loop
+otsl_rules.py      OTSL syntax validation (pure function)
+docs/              architecture + agent-loop diagrams (svg render, drawio source)
+Dockerfile         minimal image (stdlib only)
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).

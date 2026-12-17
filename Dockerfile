@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY server.py otsl_rules.py ./
+EXPOSE 8097
+CMD ["python3", "server.py"]
