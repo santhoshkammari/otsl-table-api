@@ -136,7 +136,15 @@ From *Optimized Table Tokenization for Table Structure Recognition*
 ## Benchmark (94 reviewed tender-table crops)
 
 Run with `bench/benchmark.py` against reviewed ground truth; report JSONs for
-every loop variant tested are under `bench/results/`. Final configuration
+every loop variant tested are under `bench/results/`, and the 94 GT JSONs plus
+10 representative sample crops ship under `bench/data/`:
+
+```bash
+python3 bench/benchmark.py --api http://localhost:8097 \
+    --images bench/data/images --gt bench/data/gt --limit 10
+```
+
+Final configuration
 (draft-first loop, nl-aware draft prompt, 6-step budget):
 
 | metric | value |
