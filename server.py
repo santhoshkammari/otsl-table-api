@@ -26,6 +26,7 @@ import os
 import pathlib
 import re
 import sys
+import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -220,6 +221,7 @@ class Handler(BaseHTTPRequestHandler):
         image_b64, model_override, source = load_image(body, self.headers.get("Content-Type"))
         if image_b64 is None:
             return self.send_json(400, {"ok": False, "error": model_override})
+        started = time.monotonic()
         try:
             model = resolve_model(model_override)
             out = extract_table(image_b64, model)
@@ -230,6 +232,7 @@ class Handler(BaseHTTPRequestHandler):
             "ok": out["ok"], "cols": table.get("cols"), "rows": table.get("rows"),
             "cells": table.get("cells"),
             "meta": {"model": model, "steps": out["steps"], "image_src": source,
+                     "elapsed_ms": int((time.monotonic() - started) * 1000),
                      "errors": out["errors"][:5]}})
 
     def log_message(self, fmt, *args):
