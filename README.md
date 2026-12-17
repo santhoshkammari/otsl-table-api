@@ -45,12 +45,17 @@ against any OpenAI-compatible chat server:
    this model family tends to burn the turn on an empty placeholder call).
 3. The local validator checks the draft. Valid → continue to re-examination.
 4. **Phase 2 — correction (only when invalid):** an `otsl-corrector` agent session
-   (`Runner.run`, up to `OTSL_MAX_TURNS` turns, default 10) with three tools:
+   (`Runner.run`, up to `OTSL_MAX_TURNS` turns) works like a human inspector —
+   INSPECT → VERIFY THE GRID → MERGES → VALIDATE → ANSWER — with four tools:
    - `validate_otsl(json_str)` — syntax-checks a candidate, returns `{valid, errors}`
    - `crop_region(x, y, w, h)` / `zoom_region(x, y, w, h)` — transcribe a pixel
      region of the image (2× when zoomed), for degraded or tiny cells
+   - `draw_grid(y_lines, x_lines)` — draws candidate row/column boundary lines on
+     the image and verifies they align with the real borders, reporting the real
+     grid count, so the agent trusts a verified structure, not a first guess
    Validator errors (or a stricter nudge when the model repeats itself verbatim)
-   go back in as the next user turn; up to `OTSL_MAX_STEPS` rounds (default 3).
+   go back in as the next user turn; up to `OTSL_MAX_STEPS` rounds (default 20),
+   self-stopping on a valid table or a stuck repeat.
 5. **Phase 3 — re-examination:** one drafter turn re-reads the image against the
    draft (grid count, merges, verbatim text) and may correct it.
 6. Response is emitted; `meta` carries model, round/step count, input source,
@@ -137,8 +142,8 @@ Response (`200`):
 | `OTSL_BASE_URL` | — (required) | OpenAI-compatible base URL |
 | `OTSL_API_KEY` | unset | bearer token for the chat endpoint |
 | `OTSL_MODEL_ID` | auto-detect | model id; unset ⇒ first id from `{base}/models` |
-| `OTSL_MAX_STEPS` | 3 | outer correction rounds |
-| `OTSL_MAX_TURNS` | 10 | agent turns (tool iterations) per correction round |
+| `OTSL_MAX_STEPS` | 20 | outer correction rounds (self-stops on valid output or a stuck repeat) |
+| `OTSL_MAX_TURNS` | 20 | agent turns (tool iterations) per correction round |
 | `OTSL_MAX_TOKENS` | 16384 | per-call completion cap |
 | `OTSL_TEMPERATURE` | 0 | sampling temperature |
 | `OTSL_THINKING` | 0 | `1` requests reasoning tokens when the server supports them |

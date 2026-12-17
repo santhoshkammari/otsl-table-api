@@ -105,6 +105,24 @@ class LoopTests(unittest.TestCase):
         self.assertTrue(out["ok"])
         self.assertIn("not a JSON object", last_user(calls[1][1]))
 
+    def test_stuck_repeat_breaks_early(self):
+        """Greedy model repeating the same invalid reply: stop after the nudge
+        round instead of burning the whole (20-round) budget."""
+        os.environ["OTSL_MAX_STEPS"] = "10"
+        bad = json.dumps(INVALID_ROW_WIDTH)
+        calls = self.patch({"otsl-drafter": [bad], "otsl-corrector": [bad]})
+        out = server.extract_table(B64, "m")
+        self.assertFalse(out["ok"])
+        self.assertEqual(len(calls), 4)   # draft + round1 + round2 (nudge) + round3 -> stuck
+        self.assertEqual(out["steps"], 4)
+
+    def test_correction_prompt_has_row0_merge_advice(self):
+        p = server.correction_prompt(["R2 at row 0 col 0"])
+        self.assertIn("ucel/xcel", p)
+        self.assertIn("fcel ORIGIN", p)
+        p2 = server.correction_prompt(["token xyz unknown"])
+        self.assertNotIn("ucel/xcel", p2)
+
     def test_budget_respected(self):
         os.environ["OTSL_MAX_STEPS"] = "2"
         bad = json.dumps(INVALID_ROW_WIDTH)
@@ -126,7 +144,8 @@ class AgentFactoryTests(unittest.TestCase):
         agent = server.make_corrector(b64mod.b64encode(b"x").decode(), "m")(None)
         self.assertEqual(agent.name, "otsl-corrector")
         self.assertEqual(sorted(t.name for t in agent.tools),
-                         ["crop_region", "validate_otsl", "zoom_region"])
+                         ["crop_region", "draw_grid", "validate_otsl", "zoom_region"])
+        self.assertIn("draw_grid", agent.instructions)
 
 
 if __name__ == "__main__":

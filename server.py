@@ -14,8 +14,10 @@ Environment configuration (nothing is hardcoded; all of it is input-time changea
   OTSL_BASE_URL    required  OpenAI-compatible base URL, e.g. https://host/v1
   OTSL_API_KEY    optional  bearer token sent to the chat endpoint
   OTSL_MODEL_ID   optional  model id; when unset it is auto-detected from {base}/models
-  OTSL_MAX_STEPS  optional  outer correction rounds, default 3
-  OTSL_MAX_TURNS  optional  agent turns (tool iterations) per round, default 10
+  OTSL_MAX_STEPS  optional  outer correction rounds, default 20; the loop stops
+                    early on a valid table or when the model repeats the same
+                    invalid reply (greedy models cannot recover by retrying)
+  OTSL_MAX_TURNS  optional  agent turns (tool iterations) per round, default 20
   OTSL_MAX_TOKENS optional  per-call completion cap, default 16384
   OTSL_TEMPERATURE optional  sampling temperature, default 0 (greedy)
   OTSL_THINKING   optional  "1" asks the server for reasoning tokens, default "0"
@@ -167,12 +169,24 @@ def make_drafter(model_name):
 
 
 CORRECTOR_SYSTEM = """You are fixing an invalid OTSL table draft for the same image.
-Tools:
-- validate_otsl(json): syntax-check a candidate OTSL table, returns {valid, errors}.
-  Call it on your fix before answering.
-- crop_region(x, y, w, h) / zoom_region(x, y, w, h): transcribe a pixel region of the
-  table image (zoom for small or degraded text) when cells are unreadable.
-When the table validates, reply with ONLY the final JSON object (no prose, no fences)."""
+Work like a careful human inspector, in this order:
+
+1. INSPECT — use crop_region(x,y,w,h) / zoom_region(x,y,w,h) to read sections of
+   the image; zoom for small or degraded text. Transcribe text verbatim.
+2. VERIFY THE GRID — propose candidate boundary coordinates and call
+   draw_grid(y_lines, x_lines) (red = horizontal row boundaries, blue = vertical
+   column boundaries; comma-separated pixel coordinates). It reports the real
+   row/column count and any lines that miss a border. Adjust coordinates and
+   call again until every line sits on a real border; trust THAT verified count,
+   not your first guess.
+3. MERGES — vertically merged section labels (e.g. DESIGN / MOC in a first
+   column) are fcel ORIGINS carrying the visible text, with ucel below them;
+   row 0 and column 0 can never be covered tokens (lcel/ucel/xcel).
+4. VALIDATE — call validate_otsl(json_str) on your full candidate, fix every
+   reported error, and repeat until it reports valid.
+5. ANSWER — reply with ONLY the final JSON object (no prose, no fences).
+
+Tools: validate_otsl, crop_region, zoom_region, draw_grid."""
 
 REEXAM_PROMPT = ("Re-examine the image against this draft: check the grid count, every "
                 "merge and every cell text verbatim (incl. Devanagari). If the draft is "
@@ -199,20 +213,47 @@ def make_corrector(image_b64, model_name):
         crop.save(buf, format="JPEG", quality=90)
         return base64.b64encode(buf.getvalue()).decode()
 
-    async def _transcribe(client, x, y, w, h, scale):
-        b64 = await asyncio.to_thread(_region, x, y, w, h, scale)
-        if not b64:
-            return "region out of bounds"
+    def _annotate(y_lines, x_lines):
+        import io
+        from PIL import Image, ImageDraw
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        d = ImageDraw.Draw(im)
+
+        def parse(s):
+            out = []
+            for part in str(s or "").replace(";", ",").split(","):
+                part = part.strip()
+                if part.lstrip("-").isdigit():
+                    out.append(int(part))
+            return out
+        ys = sorted(v for v in parse(y_lines) if 0 <= v < im.height)
+        xs = sorted(v for v in parse(x_lines) if 0 <= v < im.width)
+        for y in ys:
+            d.line([(0, y), (im.width - 1, y)], fill=(255, 0, 0), width=2)
+        for x in xs:
+            d.line([(x, 0), (x, im.height - 1)], fill=(0, 0, 255), width=2)
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=90)
+        return base64.b64encode(buf.getvalue()).decode(), len(ys), len(xs)
+
+    async def _ask(client, b64, text, max_tokens=1024):
         msg = await client.chat.completions.create(
-            model=model_name, max_tokens=2048, temperature=0,
+            model=model_name, max_tokens=max_tokens, temperature=0,
             extra_body={"chat_template_kwargs": {"enable_thinking": False}},
             messages=[{"role": "user", "content": [
                 {"type": "image_url",
                  "image_url": {"url": "data:image/jpeg;base64," + b64}},
-                {"type": "text", "text":
-                    "Transcribe this table fragment: every row on one line, cells "
-                    "separated by ' | ', empty cells as ''. Reading order only."}]}])
-        return msg.choices[0].message.content or "(no text)"
+                {"type": "text", "text": text}]}])
+        return msg.choices[0].message.content or "(no response)"
+
+    async def _transcribe(client, x, y, w, h, scale):
+        b64 = await asyncio.to_thread(_region, x, y, w, h, scale)
+        if not b64:
+            return "region out of bounds"
+        return await _ask(
+            client, b64,
+            "Transcribe this table fragment: every row on one line, cells "
+            "separated by ' | ', empty cells as ''. Reading order only.", 2048)
 
     def build(client):
         @function_tool
@@ -237,10 +278,27 @@ def make_corrector(image_b64, model_name):
             """Transcribe a pixel region at 2x magnification (small/degraded text)."""
             return await _transcribe(client, x, y, w, h, 2)
 
+        @function_tool
+        async def draw_grid(y_lines: str, x_lines: str) -> str:
+            """Draw candidate table-boundary lines on the image (red = row
+            boundaries, blue = column boundaries; comma-separated pixel coords)
+            and verify they align with the real cell borders. Returns the real
+            row/column count and any misplaced lines."""
+            b64, ny, nx = await asyncio.to_thread(_annotate, y_lines, x_lines)
+            if not ny and not nx:
+                return "no valid coordinates parsed; pass comma-separated pixel values"
+            return await _ask(
+                client, b64,
+                "This table image has candidate boundary lines drawn on it: "
+                f"{ny} RED horizontal lines and {nx} BLUE vertical lines. Answer "
+                "briefly: (1) how many rows and columns does the REAL grid have? "
+                "(2) list any drawn lines that miss a real border or duplicate "
+                "one, and where to move or add them.")
+
         return Agent(name="otsl-corrector", instructions=CORRECTOR_SYSTEM,
                      model=OpenAIChatCompletionsModel(openai_client=client,
                                                      model=model_name),
-                     tools=[validate_otsl, crop_region, zoom_region],
+                     tools=[validate_otsl, crop_region, zoom_region, draw_grid],
                      model_settings=model_settings())
     return build
 
@@ -313,19 +371,28 @@ def correction_prompt(errs):
     joined = "; ".join(errs[:8])
     structural = any("entries" in e or "rows" in e for e in errs)
     if structural:
-        return ("The validator rejected the draft on grid structure: " + joined +
+        base = ("The validator rejected the draft on grid structure: " + joined +
                 ". Re-count the rows and columns from the image (every horizontal band is "
                 "one row; every vertical strip one column), then output the complete "
                 "corrected JSON object. Call validate_otsl on your fix; when it reports "
                 "valid, reply with ONLY the corrected JSON object.")
-    return ("The validator rejected the draft: " + joined +
-            ". Fix the reported positions against the image, call validate_otsl on your "
-            "fix; when it reports valid, reply with ONLY the corrected JSON object.")
+    else:
+        base = ("The validator rejected the draft: " + joined +
+                ". Fix the reported positions against the image, call validate_otsl on "
+                "your fix; when it reports valid, reply with ONLY the corrected JSON "
+                "object.")
+    if any("row 0" in e for e in errs):
+        base += (" Remember: row 0 can never contain ucel/xcel — a merge that starts "
+                 "at the top has an fcel ORIGIN holding the visible label text "
+                 "(section labels like DESIGN/MOC in a first column are fcel origins "
+                 "with ucel below them). Check the first column for vertically merged "
+                 "section labels and transcribe each origin's text.")
+    return base
 
 
 def extract_table(image_b64, model):
-    max_rounds = int(env("OTSL_MAX_STEPS", "3"))
-    max_turns = int(env("OTSL_MAX_TURNS", "10"))
+    max_rounds = int(env("OTSL_MAX_STEPS", "20"))
+    max_turns = int(env("OTSL_MAX_TURNS", "20"))
     drafter = make_drafter(model)
     log.debug("loop start: model=%s rounds<=%d turns/round<=%d, image ~%d bytes",
               model, max_rounds, max_turns, len(image_b64) * 3 // 4)
@@ -351,8 +418,9 @@ def extract_table(image_b64, model):
     # Phase 2: SDK agent with tools; each round is one Runner.run session, the
     # validator errors (or the repeat-nudge) go back in as the next user turn.
     corrector = make_corrector(image_b64, model)
-    last, prev_dump = draft, None
+    last, prev_dump, repeats, used = draft, None, 0, 0
     for rnd in range(1, max_rounds + 1):
+        used = rnd
         log.debug("loop: correction round %d/%d", rnd, max_rounds)
         text, items = run_once(corrector, items, max_turns)
         cand = extract_json(text)
@@ -365,6 +433,11 @@ def extract_table(image_b64, model):
             if not errs:
                 return finalize(drafter, image_b64, cand, steps + rnd)
             if dump == prev_dump:
+                repeats += 1
+                if repeats >= 2:
+                    log.debug("loop: STUCK — same invalid reply %d times in a row "
+                              "(greedy model, further rounds are futile); stopping", repeats)
+                    break
                 log.debug("loop: round %d repeated the previous reply verbatim; "
                           "sending a stricter nudge", rnd)
                 items.append({"role": "user", "content":
@@ -374,17 +447,19 @@ def extract_table(image_b64, model):
                     "table is one row), use crop_region/zoom_region on unclear "
                     "areas, and output a DIFFERENT, corrected JSON object."})
             else:
+                repeats = 0
                 items.append({"role": "user", "content": correction_prompt(errs)})
             prev_dump = dump
         else:
             log.debug("loop: round %d reply had no JSON object", rnd)
+            repeats = 0
             items.append({"role": "user",
                           "content": "No JSON found. Reply with ONLY the OTSL JSON object."})
     errs = (validate_table(last) if last
             else ["no valid OTSL output in %d rounds" % max_rounds])
     log.debug("loop: EXHAUSTED (%d rounds), best-effort %s, errors: %s",
-              max_rounds, grid_summary(last), "; ".join(errs[:5]))
-    return {"ok": False, "table": last, "steps": steps + max_rounds, "errors": errs}
+              used, grid_summary(last), "; ".join(errs[:5]))
+    return {"ok": False, "table": last, "steps": steps + used, "errors": errs}
 
 
 def load_image(body, content_type):
