@@ -2,11 +2,12 @@
 """Agentic OTSL table-structure extraction service.
 
 POST /agentic-table-extraction accepts a table crop (base64 string, file path, or
-raw image bytes) and returns its structure as OTSL (arXiv:2305.03393). An agent
+raw image bytes) and returns its structure as OTSL (arXiv:2305.03393). The agent
 loop runs against any OpenAI-compatible chat endpoint (vLLM, TGI, llama.cpp, ...):
-the model drafts the table, a local validator tool checks OTSL syntax, reported
-errors are fed back until the draft validates, then a visual re-examination pass
-confirms grid and transcription. Standard library only; no other dependencies.
+a one-shot draft, then a local OTSL syntax validator checks it, reported errors
+are fed back (with the validate_otsl tool available) until the draft validates,
+then a visual re-examination pass confirms grid and transcription. Standard
+library only; no other dependencies.
 
 Environment configuration (nothing is hardcoded; all of it is input-time changeable):
   OTSL_BASE_URL    required  OpenAI-compatible base URL, e.g. https://host/v1
@@ -76,7 +77,7 @@ def resolve_model(requested=None):
 
 def chat(messages, model, with_tools=True):
     body = {"model": model,
-            "max_tokens": int(env("OTSL_MAX_TOKENS", "8192")),
+            "max_tokens": int(env("OTSL_MAX_TOKENS", "16384")),
             "temperature": float(env("OTSL_TEMPERATURE", "0")),
             "chat_template_kwargs": {"enable_thinking": env("OTSL_THINKING", "0") == "1"},
             "messages": messages}
@@ -91,6 +92,43 @@ def chat(messages, model, with_tools=True):
         return json.load(r)["choices"][0]["message"]
 
 
+def repair_json(text):
+    """Salvage truncated JSON: cut back to the last complete '}' and close open
+    containers. Returns parsed object or None."""
+    if not text:
+        return None
+    try:
+        return json.loads(text)
+    except ValueError:
+        pass
+    pos = text.rfind("}")
+    tries = 0
+    while pos > 0 and tries < 5:
+        tries += 1
+        candidate = text[:pos + 1]
+        stack, in_str, esc = [], False, False
+        for ch in candidate:
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+            elif ch == '"':
+                in_str = True
+            elif ch in "{[":
+                stack.append(ch)
+            elif ch in "}]" and stack:
+                stack.pop()
+        closers = "".join("}" if c == "{" else "]" for c in reversed(stack))
+        try:
+            return json.loads(candidate + closers)
+        except ValueError:
+            pos = text.rfind("}", 0, pos)
+    return None
+
+
 def extract_json(text):
     m = re.search(r"\{.*\}", text or "", re.S)
     if not m:
@@ -98,7 +136,7 @@ def extract_json(text):
     try:
         return json.loads(m.group(0))
     except ValueError:
-        return None
+        return repair_json(m.group(0))
 
 
 def reexamine(image_b64, draft, model):
@@ -118,18 +156,57 @@ def reexamine(image_b64, draft, model):
     return extract_json(chat(messages, model, with_tools=False).get("content"))
 
 
+DRAFT_PROMPT = """This image is a crop of one table from an Indian tender/PQC document. Output the table structure as OTSL (Optimized Table Tokenization, arXiv:2305.03393). Reply with ONLY a JSON object:
+{"cols": <grid column count>, "rows": <grid row count>, "cells": [{"token": "fcel|ecel|lcel|ucel|xcel", "text": "<cell content, empty string if none>"}]}
+Tokens: fcel = cell with content starting a grid row; ecel = empty cell in a row; lcel = position covered by a horizontal merge (look left); ucel = position covered by a vertical merge (look up); xcel = 2-D merged span covering its whole area. List cells in reading order (left to right, top to bottom). Transcribe every visible text verbatim, including Hindi/Devanagari. No prose, no markdown fence."""
+
+
+def one_shot_draft(image_b64, model):
+    """Phase 1: single no-tools draft call (tools induce empty placeholder calls)."""
+    messages = [{"role": "user", "content": [
+        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image_b64}},
+        {"type": "text", "text": DRAFT_PROMPT}]}]
+    return extract_json(chat(messages, model, with_tools=False).get("content"))
+
+
+def finalize(image_b64, draft, model, steps):
+    """Phase 3: visual re-examination, then the response."""
+    checked = reexamine(image_b64, draft, model)
+    if checked and not validate_table(checked):
+        draft = checked
+    return {"ok": True, "table": draft, "steps": steps, "errors": []}
+
+
 def extract_table(image_b64, model):
-    messages = [
-        {"role": "system", "content": SYSTEM},
-        {"role": "user", "content": [
-            {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image_b64}},
-            {"type": "text", "text":
-                "Extract this table as OTSL. Transcribe every visible text verbatim, including "
-                "Hindi/Devanagari. Use validate_otsl until valid, then reply with only the "
-                "final JSON object."}]},
-    ]
-    steps, best = 0, None
     max_steps = int(env("OTSL_MAX_STEPS", "6"))
+    draft = one_shot_draft(image_b64, model)
+    steps = 1
+    if draft is not None:
+        errs = validate_table(draft)
+        if not errs:
+            return finalize(image_b64, draft, model, steps)
+        messages = [
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": [
+                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image_b64}},
+                {"type": "text", "text": "Draft OTSL: " + json.dumps(draft, ensure_ascii=False)}]},
+            {"role": "assistant", "content": json.dumps(draft, ensure_ascii=False)},
+            {"role": "user", "content":
+                "The validator rejected this draft: " + "; ".join(errs[:8]) +
+                ". Re-read the image, fix the draft, call validate_otsl on your fix; when it "
+                "reports valid, reply with ONLY the corrected JSON object."},
+        ]
+    else:
+        messages = [
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": [
+                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image_b64}},
+                {"type": "text", "text":
+                    "Your previous reply was not a JSON object. Extract this table as OTSL "
+                    "(rules in your instructions). Call validate_otsl until valid, then reply "
+                    "with ONLY the final JSON object."}]},
+        ]
+    last = draft
     while steps < max_steps:
         steps += 1
         msg = chat(messages, model)
@@ -140,34 +217,34 @@ def extract_table(image_b64, model):
             for c in calls:
                 if c["function"]["name"] == "validate_otsl":
                     try:
-                        arg = json.loads(c["function"]["arguments"])
+                        cand = (json.loads(c["function"]["arguments"]).get("json")) or {}
+                        errs = validate_table(cand) if cand else ["empty draft"]
                     except ValueError:
-                        arg = {}
-                    errs = validate_table(arg.get("json") or {})
-                    if not errs and arg.get("json"):
-                        best = arg["json"]
-                    result = {"valid": not errs, "errors": errs}
+                        errs = ["tool arguments are not valid JSON"]
+                    if not errs:
+                        return finalize(image_b64, cand, model, steps)
+                    result = {"valid": False, "errors": errs}
                 else:
                     result = {"valid": False, "errors": ["unknown tool"]}
                 messages.append({"role": "tool", "tool_call_id": c["id"],
                                 "content": json.dumps(result, ensure_ascii=False)})
             continue
-        draft = extract_json(msg.get("content"))
-        if draft and not validate_table(draft):
-            checked = reexamine(image_b64, draft, model)
-            if checked and not validate_table(checked):
-                draft = checked
-            return {"ok": True, "table": draft, "steps": steps, "errors": []}
-        messages.append(msg)
-        messages.append({"role": "user", "content":
-            ("No JSON found. Reply with ONLY the OTSL JSON object." if not draft else
-             "Validator rejected your draft: " + "; ".join(validate_table(draft)[:8]) +
-             ". Fix and reply with only the corrected JSON object.")})
-    if best and not validate_table(best):
-        return {"ok": True, "table": best, "steps": steps, "errors": []}
-    return {"ok": False, "table": best, "steps": steps,
-            "errors": validate_table(best) if best
-            else ["no valid OTSL output in %d steps" % max_steps]}
+        cand = extract_json(msg.get("content"))
+        if cand:
+            last = cand
+            errs = validate_table(cand)
+            if not errs:
+                return finalize(image_b64, cand, model, steps)
+            messages.append(msg)
+            messages.append({"role": "user", "content":
+                "Validator rejected your draft: " + "; ".join(errs[:8]) +
+                ". Fix and reply with only the corrected JSON object."})
+        else:
+            messages.append(msg)
+            messages.append({"role": "user", "content":
+                "No JSON found. Reply with ONLY the OTSL JSON object."})
+    errs = validate_table(last) if last else ["no valid OTSL output in %d steps" % max_steps]
+    return {"ok": False, "table": last, "steps": steps, "errors": errs}
 
 
 def load_image(body, content_type):

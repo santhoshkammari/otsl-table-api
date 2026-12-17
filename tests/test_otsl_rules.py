@@ -50,7 +50,7 @@ class TestInvalid(unittest.TestCase):
 
     def test_width_mismatch(self):
         errs = check(table(2, 1, ["fcel", "nl"]))
-        self.assertTrue(any("width" in e for e in errs))
+        self.assertTrue(any("row 0 has 1 entries, expected 2" in e for e in errs))
 
     def test_empty_fcel(self):
         t = table(1, 1, ["fcel", "nl"])

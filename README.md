@@ -35,12 +35,17 @@ Draw.io source of the diagram: `docs/architecture.drawio`.
 ![Agent loop](docs/agent-loop.svg)
 
 1. Request arrives; image is attached to the first user message.
-2. Model replies with a `tool_calls` draft or final content.
-3. `validate_otsl` runs locally; `{valid, errors}` goes back as a tool result.
-4. Invalid draft → the error list is appended as a user message and the model revises.
-5. Valid final JSON → one visual re-examination round re-reads the image against the
-   draft (grid count, merges, verbatim text) and may correct it.
-6. Response is emitted; `meta` carries model, step count, input source, remaining errors.
+2. **Phase 1 — draft:** a single no-tools completion (extraction prompt) produces the
+   first OTSL JSON. Tools stay out of this call: with tools attached the model tends to
+   burn the step on an empty placeholder validation call.
+3. The local validator checks the draft. Valid → continue to re-examination.
+4. **Phase 2 — correction (only when invalid):** the error list is fed back with the
+   image; the model may call `validate_otsl` on its own fix. Repeats until valid,
+   bounded by `OTSL_MAX_STEPS`.
+5. **Phase 3 — re-examination:** one visual round re-reads the image against the draft
+   (grid count, merges, verbatim text) and may correct it.
+6. Response is emitted; `meta` carries model, step count, input source, elapsed ms,
+   remaining errors.
 
 The loop budget (`OTSL_MAX_STEPS`, default 6) bounds the cost; on exhaustion a validated
 intermediate draft is returned only if it passes the validator, otherwise `422`.
@@ -103,7 +108,7 @@ Response (`200`):
 | `OTSL_API_KEY` | unset | bearer token for the chat endpoint |
 | `OTSL_MODEL_ID` | auto-detect | model id; unset ⇒ first id from `{base}/models` |
 | `OTSL_MAX_STEPS` | 6 | agent loop budget |
-| `OTSL_MAX_TOKENS` | 8192 | per-call completion cap |
+| `OTSL_MAX_TOKENS` | 16384 | per-call completion cap |
 | `OTSL_TEMPERATURE` | 0 | sampling temperature |
 | `OTSL_THINKING` | 0 | `1` requests reasoning tokens when the server supports them |
 | `OTSL_HOST` / `OTSL_PORT` | `0.0.0.0` / `8097` | listen address |

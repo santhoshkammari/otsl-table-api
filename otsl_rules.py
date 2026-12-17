@@ -38,8 +38,10 @@ def check(table):
         grid.append(cur)
     if len(grid) != rows:
         errs.append("%d nl-terminated rows, expected %d" % (len(grid), rows))
-    if any(len(r) != cols for r in grid):
-        errs.append("row widths %s, expected all %d" % (sorted({len(r) for r in grid}), cols))
+    bad_rows = [(ri, len(r)) for ri, r in enumerate(grid) if len(r) != cols]
+    if bad_rows:
+        errs.append("; ".join("row %d has %d entries, expected %d" % (ri, w, cols)
+                              for ri, w in bad_rows[:5]))
     if errs:
         return errs
     for c in cells:
