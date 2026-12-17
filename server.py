@@ -397,7 +397,10 @@ def _custom_openapi():
                         routes=app.routes)
     schemas = schema.setdefault("components", {}).setdefault("schemas", {})
     for model in (ExtractionRequest, Cell, ResponseMeta, ExtractionResponse):
-        schemas[model.__name__] = model.model_json_schema()
+        flat = model.model_json_schema(ref_template="#/components/schemas/{model}")
+        for name, sub in flat.pop("$defs", {}).items():
+            schemas[name] = sub
+        schemas[model.__name__] = flat
     app.openapi_schema = schema
     return schema
 
