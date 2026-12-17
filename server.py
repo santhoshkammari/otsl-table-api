@@ -36,7 +36,10 @@ import urllib.request
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.openapi.utils import get_openapi
+from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
+from typing import List, Optional
 
 from otsl_rules import check as validate_table
 
@@ -309,7 +312,41 @@ def handle_extraction(body, content_type):
 
 app = FastAPI(title="otsl-table-api", version="1.1.0",
               description="Agentic OTSL table-structure extraction (arXiv:2305.03393) "
-                          "against any OpenAI-compatible chat server.")
+                          "against any OpenAI-compatible chat server. Send a table crop as "
+                          "JSON {\"image\": base64-or-path}, or as raw bytes with an image/* "
+                          "content type (file upload in this UI).")
+
+
+class ExtractionRequest(BaseModel):
+    image: str = Field(
+        ...,
+        description="base64-encoded image, or an absolute file path readable by the server",
+        examples=["/data/tables/page_1_table_1.jpeg"])
+    model: Optional[str] = Field(
+        None,
+        description="per-request model id override; defaults to OTSL_MODEL_ID or "
+                    "auto-detection from {base}/models")
+
+
+class Cell(BaseModel):
+    token: str = Field(description="fcel | ecel | lcel | ucel | xcel | nl")
+    text: str = Field(description="cell content, verbatim; empty for ecel/nl")
+
+
+class ResponseMeta(BaseModel):
+    model: str
+    steps: int
+    image_src: str = Field(description="path | base64 | bytes")
+    elapsed_ms: int
+    errors: List[str]
+
+
+class ExtractionResponse(BaseModel):
+    ok: bool = Field(description="true only when the OTSL validator accepted the table")
+    cols: Optional[int]
+    rows: Optional[int]
+    cells: Optional[List[Cell]]
+    meta: ResponseMeta
 
 
 @app.get("/health")
@@ -318,11 +355,54 @@ def health():
             "model": env("OTSL_MODEL_ID") or "auto-detect"}
 
 
-@app.post("/agentic-table-extraction")
+@app.post("/agentic-table-extraction",
+          openapi_extra={
+              "requestBody": {
+                  "required": True,
+                  "content": {
+                      "application/json": {
+                          "schema": {"$ref": "#/components/schemas/ExtractionRequest"},
+                          "examples": {"path": {"summary": "server-side file path",
+                                               "value": {"image": "/data/tables/page_1_table_1.jpeg"}},
+                                       "base64": {"summary": "base64 image string",
+                                                  "value": {"image": "<base64>"}}}},
+                      "image/jpeg": {"schema": {"type": "string", "format": "binary"}},
+                      "image/png": {"schema": {"type": "string", "format": "binary"}},
+                  }},
+              "responses": {
+                  "200": {"description": "validated OTSL table",
+                          "content": {"application/json": {
+                              "schema": {"$ref": "#/components/schemas/ExtractionResponse"},
+                              "example": {"ok": True, "cols": 3, "rows": 9,
+                                          "cells": [{"token": "fcel", "text": "Sl. No."},
+                                                    {"token": "nl", "text": ""}],
+                                          "meta": {"model": "some-model", "steps": 2,
+                                                   "image_src": "path", "elapsed_ms": 15000,
+                                                   "errors": []}}}}},
+                  "400": {"description": "bad input (missing image, not base64/path, non-JSON body)"},
+                  "422": {"description": "loop did not converge; response carries the "
+                                         "best-effort draft and its validator errors"},
+                  "502": {"description": "chat endpoint unreachable or rejected the request"},
+              }})
 async def agentic_table_extraction(request: Request):
     body = await request.body()
     return await run_in_threadpool(handle_extraction, body,
                                   request.headers.get("content-type"))
+
+
+def _custom_openapi():
+    if app.openapi_schema:
+        return app.openapi_schema
+    schema = get_openapi(title=app.title, version=app.version, description=app.description,
+                        routes=app.routes)
+    schemas = schema.setdefault("components", {}).setdefault("schemas", {})
+    for model in (ExtractionRequest, Cell, ResponseMeta, ExtractionResponse):
+        schemas[model.__name__] = model.model_json_schema()
+    app.openapi_schema = schema
+    return schema
+
+
+app.openapi = _custom_openapi
 
 
 def main():
