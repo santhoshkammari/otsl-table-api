@@ -79,10 +79,19 @@ docker run -e OTSL_BASE_URL=https://llm.internal/v1 -p 8097:8097 otsl-table-api
 
 ### Output styles
 
-`output` = `json` (default) | `markdown` (adds `table_markdown`) | `html` (rendered page:
-original image + drawn table with merges + markdown + JSON) | `all` (json + both renderings).
+`output` picks what the response body itself is — the model always produces OTSL,
+and `otsl_render.py` converts it:
+
+| style | response body |
+|---|---|
+| `json` (default) | JSON: `ok`, `cols`, `rows`, `cells`, `meta` |
+| `markdown` | plain text (`text/markdown`): the pipe table only — no JSON wrapper |
+| `html` | self-contained page: original image + drawn table (colspan/rowspan merges) + markdown + JSON |
+| `all` | JSON with everything: cells + `table_markdown` + `table_html` + meta |
+
 Set per request (body field, `?output=`, or multipart part) or globally with `OTSL_OUTPUT`.
 Browsers sending `Accept: text/html` without an explicit style get the rendered page.
+Errors (400/422/502) are always JSON.
 
 ```bash
 # path

@@ -39,7 +39,7 @@ import urllib.request
 
 import uvicorn
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.openapi.utils import get_openapi
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
@@ -372,20 +372,26 @@ def handle_extraction(body, content_type, style, output_override=None):
         return JSONResponse(status_code=502, content={"ok": False, "error": str(exc)[:300]})
     table = out["table"] or {}
     elapsed_ms = int((time.monotonic() - started) * 1000)
+    status = 200 if out["ok"] else 422
     if style == "html":
-        return HTMLResponse(render_page(image_b64, out, elapsed_ms),
-                           status_code=200 if out["ok"] else 422)
+        return HTMLResponse(render_page(image_b64, out, elapsed_ms), status_code=status)
+    if style == "markdown":
+        # body IS the markdown table — text, not JSON
+        if table.get("cells"):
+            return PlainTextResponse(otsl_render.render_markdown(table),
+                                    status_code=status, media_type="text/markdown")
+        return JSONResponse(status_code=422, content={
+            "ok": False, "error": "no table produced: " + "; ".join(out["errors"][:5])})
     content = {"ok": out["ok"], "cols": table.get("cols"), "rows": table.get("rows"),
                "cells": table.get("cells"),
                "meta": {"model": model, "steps": out["steps"], "image_src": source,
                         "elapsed_ms": elapsed_ms,
                         "errors": out["errors"][:5]}}
     if table.get("cells"):
-        if style in ("markdown", "all"):
-            content["table_markdown"] = otsl_render.render_markdown(table)
         if style == "all":
+            content["table_markdown"] = otsl_render.render_markdown(table)
             content["table_html"] = otsl_render.render_html(table)
-    return JSONResponse(status_code=200 if out["ok"] else 422, content=content)
+    return JSONResponse(status_code=status, content=content)
 
 
 app = FastAPI(title="otsl-table-api", version="1.1.0",
@@ -405,7 +411,9 @@ class ExtractionRequest(BaseModel):
         description="per-request model id override; defaults to OTSL_MODEL_ID or "
                     "auto-detection from {base}/models")
     output: Optional[str] = Field(
-        None, description="output style: json | markdown | html | all",
+        None, description="output style: json (json body) | markdown (body is the "
+                          "markdown table, text/markdown) | html (rendered page) | "
+                          "all (json + both renderings)",
         examples=["markdown"])
 
 
@@ -428,7 +436,8 @@ class ExtractionResponse(BaseModel):
     rows: Optional[int]
     cells: Optional[List[Cell]]
     table_markdown: Optional[str] = Field(
-        None, description="markdown pipe table (present when output is markdown or all)")
+        None, description="markdown pipe table (output=all only; output=markdown "
+                          "returns the table as the whole text body instead)")
     table_html: Optional[str] = Field(
         None, description="HTML table with colspan/rowspan merges (output=all)")
     meta: ResponseMeta
