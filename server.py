@@ -447,16 +447,6 @@ def landing():
 
 @app.post("/agentic-table-extraction",
           openapi_extra={
-              "parameters": [
-                  {"name": "image", "in": "query", "required": False,
-                   "schema": {"type": "string"},
-                   "description": "table crop as a server-side file path or base64 string "
-                                 "(alternative to a file upload or JSON body)"},
-                  {"name": "output", "in": "query", "required": False,
-                   "schema": {"type": "string",
-                              "enum": ["json", "markdown", "html", "all"]},
-                   "description": "output style (overrides body field and "
-                                  "OTSL_OUTPUT default)"}],
               "requestBody": {
                   "required": True,
                   "content": {
@@ -464,8 +454,6 @@ def landing():
                           "schema": {"type": "object", "properties": {
                               "file": {"type": "string", "format": "binary",
                                        "description": "table crop image file"},
-                              "image": {"type": "string",
-                                        "description": "or paste a path/base64 here"},
                               "output": {"type": "string",
                                          "enum": ["json", "markdown", "html", "all"],
                                          "description": "output style"}}}},
