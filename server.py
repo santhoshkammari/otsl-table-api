@@ -447,28 +447,34 @@ def landing():
 
 @app.post("/agentic-table-extraction",
           openapi_extra={
-              "parameters": [{"name": "output", "in": "query", "required": False,
-                              "schema": {"type": "string",
-                                         "enum": ["json", "markdown", "html", "all"]},
-                              "description": "output style (overrides body field and "
-                                             "OTSL_OUTPUT default)"}],
+              "parameters": [
+                  {"name": "image", "in": "query", "required": False,
+                   "schema": {"type": "string"},
+                   "description": "table crop as a server-side file path or base64 string "
+                                 "(alternative to a file upload or JSON body)"},
+                  {"name": "output", "in": "query", "required": False,
+                   "schema": {"type": "string",
+                              "enum": ["json", "markdown", "html", "all"]},
+                   "description": "output style (overrides body field and "
+                                  "OTSL_OUTPUT default)"}],
               "requestBody": {
                   "required": True,
                   "content": {
+                      "multipart/form-data": {
+                          "schema": {"type": "object", "properties": {
+                              "file": {"type": "string", "format": "binary",
+                                       "description": "table crop image file"},
+                              "image": {"type": "string",
+                                        "description": "or paste a path/base64 here"},
+                              "output": {"type": "string",
+                                         "enum": ["json", "markdown", "html", "all"],
+                                         "description": "output style"}}}},
                       "application/json": {
                           "schema": {"$ref": "#/components/schemas/ExtractionRequest"},
                           "examples": {"path": {"summary": "server-side file path",
                                                "value": {"image": "/data/tables/page_1_table_1.jpeg"}},
                                        "base64": {"summary": "base64 image string",
                                                   "value": {"image": "<base64>"}}}},
-                      "multipart/form-data": {
-                          "schema": {"type": "object", "required": ["file"],
-                                     "properties": {
-                                         "file": {"type": "string", "format": "binary",
-                                                  "description": "table crop image file"},
-                                         "output": {"type": "string",
-                                                    "enum": ["json", "markdown", "html", "all"],
-                                                    "description": "output style"}}}},
                       "image/jpeg": {"schema": {"type": "string", "format": "binary"}},
                       "image/png": {"schema": {"type": "string", "format": "binary"}},
                   }},
@@ -503,12 +509,12 @@ async def agentic_table_extraction(request: Request):
             body = json.dumps({"image": form.get("image")}).encode()
             content_type = "application/json"
         else:
-            return JSONResponse(status_code=400, content={
-                "ok": False, "error": "provide a 'file' upload or an 'image' path/base64"})
+            body, content_type = b"", None  # fall through to query image below
         if form.get("output"):
             style, explicit = form.get("output"), True
     else:
         body = await request.body()
+        content_type = content_type or "application/json"
         if not explicit:
             try:
                 field = json.loads(body or b"{}").get("output")
@@ -516,6 +522,12 @@ async def agentic_table_extraction(request: Request):
                     style, explicit = field, True
             except ValueError:
                 pass
+    if (body is None or not body) and request.query_params.get("image"):
+        body = json.dumps({"image": request.query_params.get("image")}).encode()
+        content_type = "application/json"
+    if body is None or not body:
+        return JSONResponse(status_code=400, content={
+            "ok": False, "error": "provide a file upload, an 'image' field, or ?image="})
     if not explicit and "text/html" in accept:
         style = "html"
     return await run_in_threadpool(handle_extraction, body, content_type, style)
