@@ -47,7 +47,7 @@ Draw.io source of the diagram: `docs/architecture.drawio`.
 6. Response is emitted; `meta` carries model, step count, input source, elapsed ms,
    remaining errors.
 
-The loop budget (`OTSL_MAX_STEPS`, default 6) bounds the cost; on exhaustion a validated
+The loop budget (`OTSL_MAX_STEPS`, default 10) bounds the cost; on exhaustion a validated
 intermediate draft is returned only if it passes the validator, otherwise `422`.
 
 ## Quick start
@@ -107,7 +107,7 @@ Response (`200`):
 | `OTSL_BASE_URL` | — (required) | OpenAI-compatible base URL |
 | `OTSL_API_KEY` | unset | bearer token for the chat endpoint |
 | `OTSL_MODEL_ID` | auto-detect | model id; unset ⇒ first id from `{base}/models` |
-| `OTSL_MAX_STEPS` | 6 | agent loop budget |
+| `OTSL_MAX_STEPS` | 10 | agent loop budget |
 | `OTSL_MAX_TOKENS` | 16384 | per-call completion cap |
 | `OTSL_TEMPERATURE` | 0 | sampling temperature |
 | `OTSL_THINKING` | 0 | `1` requests reasoning tokens when the server supports them |

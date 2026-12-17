@@ -177,8 +177,23 @@ def finalize(image_b64, draft, model, steps):
     return {"ok": True, "table": draft, "steps": steps, "errors": []}
 
 
+def correction_prompt(errs):
+    """Error-class-aware correction instruction."""
+    joined = "; ".join(errs[:8])
+    structural = any("entries" in e or "rows" in e for e in errs)
+    if structural:
+        return ("The validator rejected the draft on grid structure: " + joined +
+                ". Re-count the rows and columns from the image (every horizontal band is "
+                "one row; every vertical strip one column), then output the complete "
+                "corrected JSON object. Call validate_otsl on your fix; when it reports "
+                "valid, reply with ONLY the corrected JSON object.")
+    return ("The validator rejected the draft: " + joined +
+            ". Fix the reported positions against the image, call validate_otsl on your "
+            "fix; when it reports valid, reply with ONLY the corrected JSON object.")
+
+
 def extract_table(image_b64, model):
-    max_steps = int(env("OTSL_MAX_STEPS", "6"))
+    max_steps = int(env("OTSL_MAX_STEPS", "10"))
     draft = one_shot_draft(image_b64, model)
     steps = 1
     if draft is not None:
@@ -191,10 +206,7 @@ def extract_table(image_b64, model):
                 {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image_b64}},
                 {"type": "text", "text": "Draft OTSL: " + json.dumps(draft, ensure_ascii=False)}]},
             {"role": "assistant", "content": json.dumps(draft, ensure_ascii=False)},
-            {"role": "user", "content":
-                "The validator rejected this draft: " + "; ".join(errs[:8]) +
-                ". Re-read the image, fix the draft, call validate_otsl on your fix; when it "
-                "reports valid, reply with ONLY the corrected JSON object."},
+            {"role": "user", "content": correction_prompt(errs)},
         ]
     else:
         messages = [
@@ -236,9 +248,7 @@ def extract_table(image_b64, model):
             if not errs:
                 return finalize(image_b64, cand, model, steps)
             messages.append(msg)
-            messages.append({"role": "user", "content":
-                "Validator rejected your draft: " + "; ".join(errs[:8]) +
-                ". Fix and reply with only the corrected JSON object."})
+            messages.append({"role": "user", "content": correction_prompt(errs)})
         else:
             messages.append(msg)
             messages.append({"role": "user", "content":

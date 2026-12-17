@@ -104,7 +104,8 @@ def main():
         entry.update({"status": res["status"], "ok": bool(p.get("ok")),
                       "steps": (p.get("meta") or {}).get("steps"),
                       "server_ms": (p.get("meta") or {}).get("elapsed_ms"),
-                      "grid": [p.get("cols"), p.get("rows")]})
+                      "grid": [p.get("cols"), p.get("rows")],
+                      "errors": (p.get("meta") or {}).get("errors")})
         if gt_dir:
             gt_file = gt_dir / (path.stem + ".json")
             if gt_file.exists():
