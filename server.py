@@ -193,7 +193,7 @@ def correction_prompt(errs):
 
 
 def extract_table(image_b64, model):
-    max_steps = int(env("OTSL_MAX_STEPS", "10"))
+    max_steps = int(env("OTSL_MAX_STEPS", "6"))
     draft = one_shot_draft(image_b64, model)
     steps = 1
     if draft is not None:

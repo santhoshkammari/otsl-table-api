@@ -1,0 +1,1813 @@
+{
+  "summary": {
+    "n": 94,
+    "converged_ok": 17,
+    "errors": 0,
+    "latency_s": {
+      "min": 4.88,
+      "mean": 142.85,
+      "median": 118.34,
+      "p90": 297.7,
+      "p95": 326.45,
+      "max": 341.86
+    },
+    "steps": {
+      "mean": 5.57,
+      "max": 6
+    },
+    "accuracy": {
+      "n_scored": 94,
+      "grid_match": 14,
+      "token_match": 9,
+      "text_match_mean": 0.9634
+    }
+  },
+  "results": [
+    {
+      "image": "DOCUMENTS_TOWARDS_FULFILLMENT_OF_PRE_QUALIFICATION_CRITERIA_page_14_table_1.jpeg",
+      "elapsed_s": 25.45,
+      "status": 200,
+      "ok": true,
+      "steps": 5,
+      "server_ms": 25442,
+      "grid": [
+        5,
+        6
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0,
+        "steps": 5,
+        "ok": true
+      }
+    },
+    {
+      "image": "DOCUMENT_TOWERDS_OF_PRE_QUALIFICATION_CRITERIA_MENTION_IN_NIT_CUM_TENDER_DOCUMENT_page_1_table_1.jpeg",
+      "elapsed_s": 43.36,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 43349,
+      "grid": [
+        6,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Declaration-and-Deviation-Sheet_page_2_table_1.jpeg",
+      "elapsed_s": 7.38,
+      "status": 200,
+      "ok": true,
+      "steps": 2,
+      "server_ms": 7377,
+      "grid": [
+        3,
+        9
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0,
+        "steps": 2,
+        "ok": true
+      }
+    },
+    {
+      "image": "Declaration-and-Deviation-Sheet_page_3_table_1.jpeg",
+      "elapsed_s": 9.02,
+      "status": 200,
+      "ok": true,
+      "steps": 2,
+      "server_ms": 9013,
+      "grid": [
+        3,
+        11
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0,
+        "steps": 2,
+        "ok": true
+      }
+    },
+    {
+      "image": "Doc_towards_fulfilment_of_Pre_Qualification_Criteria_page_86_table_1.jpeg",
+      "elapsed_s": 9.69,
+      "status": 200,
+      "ok": true,
+      "steps": 2,
+      "server_ms": 9689,
+      "grid": [
+        3,
+        12
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0,
+        "steps": 2,
+        "ok": true
+      }
+    },
+    {
+      "image": "DocumentstowardsfulfillmentofPQCoftheTender_page_13_table_1.jpeg",
+      "elapsed_s": 22.52,
+      "status": 200,
+      "ok": true,
+      "steps": 5,
+      "server_ms": 22513,
+      "grid": [
+        3,
+        11
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 5,
+        "ok": true
+      }
+    },
+    {
+      "image": "EnquiryCumOfferNCM1813066_page_28_table_1.jpeg",
+      "elapsed_s": 5.63,
+      "status": 200,
+      "ok": true,
+      "steps": 2,
+      "server_ms": 5625,
+      "grid": [
+        6,
+        4
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0,
+        "steps": 2,
+        "ok": true
+      }
+    },
+    {
+      "image": "EnquiryCumOfferNCM1813067_page_19_table_1.jpeg",
+      "elapsed_s": 29.42,
+      "status": 200,
+      "ok": true,
+      "steps": 4,
+      "server_ms": 29417,
+      "grid": [
+        12,
+        6
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 0.9871794871794872,
+        "steps": 4,
+        "ok": true
+      }
+    },
+    {
+      "image": "EnquiryCumOffer_page_5_table_1.jpeg",
+      "elapsed_s": 60.19,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 60185,
+      "grid": [
+        5,
+        22
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "EnquirycumofferNCM1813048_page_6_table_1.jpeg",
+      "elapsed_s": 65.33,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 65332,
+      "grid": [
+        5,
+        22
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "EnquirycumofferNCM1813048_page_6_table_1_autoContrast_0.jpeg",
+      "elapsed_s": 56.69,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 56689,
+      "grid": [
+        5,
+        21
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "EnquirycumofferNCM1813048_page_6_table_1_colorJitter_0.jpeg",
+      "elapsed_s": 56.32,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 56312,
+      "grid": [
+        5,
+        22
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "EnquirycumofferNCM1813048_page_7_table_1_auGraphyAugmentation_lightingGradientAugmentation_0.jpeg",
+      "elapsed_s": 89.08,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 89078,
+      "grid": [
+        8,
+        36
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "EnquirycumofferNCM1813048_page_7_table_1_auGraphyAugmentation_lightingGradientAugmentation_1.jpeg",
+      "elapsed_s": 86.75,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 86748,
+      "grid": [
+        8,
+        35
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "EnquirycumofferNCM1813048_page_7_table_1_autoContrast_0.jpeg",
+      "elapsed_s": 100.47,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 100469,
+      "grid": [
+        8,
+        35
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "EnquirycumofferNCM1813048_page_7_table_1_colorJitter_0.jpeg",
+      "elapsed_s": 115.9,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 115897,
+      "grid": [
+        7,
+        36
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "EnquirycumofferNCM1813053_SIGNED_page_13_table_1.jpeg",
+      "elapsed_s": 5.1,
+      "status": 200,
+      "ok": true,
+      "steps": 2,
+      "server_ms": 5102,
+      "grid": [
+        3,
+        7
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0,
+        "steps": 2,
+        "ok": true
+      }
+    },
+    {
+      "image": "EnquirycumofferNCM1813066_page_14_table_1.jpeg",
+      "elapsed_s": 30.28,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 30275,
+      "grid": [
+        3,
+        20
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Enquirycumoffer_page_45_table_1.jpeg",
+      "elapsed_s": 37.58,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 37577,
+      "grid": [
+        7,
+        16
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Enquirycumoffer_page_45_table_1_autoContrast_0.jpeg",
+      "elapsed_s": 41.25,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 41247,
+      "grid": [
+        7,
+        16
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Enquirycumoffer_page_47_table_2_colorJitter_0.jpeg",
+      "elapsed_s": 51.94,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 51936,
+      "grid": [
+        8,
+        12
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Enquirycumoffertech_page_3_table_2.jpeg",
+      "elapsed_s": 4.88,
+      "status": 200,
+      "ok": true,
+      "steps": 2,
+      "server_ms": 4880,
+      "grid": [
+        4,
+        3
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 0.7333333333333333,
+        "steps": 2,
+        "ok": true
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_delaunayTessellationAugmentation_0.png",
+      "elapsed_s": 42.6,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 42599,
+      "grid": [
+        9,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_delaunayTessellationAugmentation_1.png",
+      "elapsed_s": 48.45,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 48448,
+      "grid": [
+        9,
+        13
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_delaunayTessellationAugmentation_2.png",
+      "elapsed_s": 39.54,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 39539,
+      "grid": [
+        8,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_lightingGradientAugmentation_0.png",
+      "elapsed_s": 54.69,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 54682,
+      "grid": [
+        9,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_lightingGradientAugmentation_1.png",
+      "elapsed_s": 43.87,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 43863,
+      "grid": [
+        9,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_lightingGradientAugmentation_2.png",
+      "elapsed_s": 43.04,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 43041,
+      "grid": [
+        8,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_photocopyAugmentation_2.png",
+      "elapsed_s": 54.43,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 54431,
+      "grid": [
+        8,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_photocopyAugmentation_3.png",
+      "elapsed_s": 49.81,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 49803,
+      "grid": [
+        9,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_reflectedLightAugmentation_0.png",
+      "elapsed_s": 52.19,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 52182,
+      "grid": [
+        10,
+        13
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_reflectedLightAugmentation_1.png",
+      "elapsed_s": 14.31,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 14312,
+      "grid": [
+        2,
+        10
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_reflectedLightAugmentation_2.png",
+      "elapsed_s": 22.2,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 22201,
+      "grid": [
+        4,
+        12
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_reflectedLightAugmentation_3.png",
+      "elapsed_s": 52.02,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 52020,
+      "grid": [
+        8,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "GM_VALVE_PVT_LTD_PQC_DOCS_page_10_table_1.jpeg",
+      "elapsed_s": 190.94,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 190940,
+      "grid": [
+        6,
+        33
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "GM_VALVE_PVT_LTD_PQC_DOCS_page_37_table_1.1.jpeg",
+      "elapsed_s": 23.46,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 23461,
+      "grid": [
+        12,
+        4
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "GM_VALVE_PVT_LTD_PQC_DOCS_page_3_table_1.jpeg",
+      "elapsed_s": 67.75,
+      "status": 200,
+      "ok": true,
+      "steps": 6,
+      "server_ms": 67744,
+      "grid": [
+        6,
+        20
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": true
+      }
+    },
+    {
+      "image": "GM_VALVE_PVT_LTD_PQC_DOCS_page_4_table_1_autoContrast_0.jpeg",
+      "elapsed_s": 29.87,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 29868,
+      "grid": [
+        6,
+        11
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "GM_VALVE_PVT_LTD_PQC_DOCS_page_7_table_1.jpeg",
+      "elapsed_s": 98.09,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 98083,
+      "grid": [
+        6,
+        32
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "GM_VALVE_PVT_LTD_PQC_DOCS_page_7_table_1_autoContrast_0.jpeg",
+      "elapsed_s": 115.58,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 115574,
+      "grid": [
+        6,
+        32
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1.jpeg",
+      "elapsed_s": 118.04,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 118032,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_delaunayTessellationAugmentation_0.jpeg",
+      "elapsed_s": 94.72,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 94712,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_delaunayTessellationAugmentation_1.jpeg",
+      "elapsed_s": 141.32,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 141320,
+      "grid": [
+        10,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_delaunayTessellationAugmentation_2.jpeg",
+      "elapsed_s": 253.17,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 253172,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_delaunayTessellationAugmentation_3.jpeg",
+      "elapsed_s": 155.41,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 155407,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_lightingGradientAugmentation_0.jpeg",
+      "elapsed_s": 211.94,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 211933,
+      "grid": [
+        10,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_lightingGradientAugmentation_1.jpeg",
+      "elapsed_s": 188.04,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 188039,
+      "grid": [
+        10,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_lightingGradientAugmentation_2.jpeg",
+      "elapsed_s": 185.99,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 185991,
+      "grid": [
+        10,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_lightingGradientAugmentation_3.jpeg",
+      "elapsed_s": 195.91,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 195905,
+      "grid": [
+        10,
+        13
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_photocopyAugmentation_0.jpeg",
+      "elapsed_s": 189.17,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 189170,
+      "grid": [
+        10,
+        13
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_photocopyAugmentation_1.jpeg",
+      "elapsed_s": 205.41,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 205403,
+      "grid": [
+        10,
+        13
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_photocopyAugmentation_2.jpeg",
+      "elapsed_s": 199.88,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 199880,
+      "grid": [
+        10,
+        13
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_reflectedLightAugmentation_0.jpeg",
+      "elapsed_s": 191.3,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 191293,
+      "grid": [
+        10,
+        13
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_reflectedLightAugmentation_1.jpeg",
+      "elapsed_s": 195.98,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 195978,
+      "grid": [
+        10,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_reflectedLightAugmentation_2.jpeg",
+      "elapsed_s": 277.72,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 277716,
+      "grid": [
+        10,
+        13
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_auGraphyAugmentation_reflectedLightAugmentation_3.jpeg",
+      "elapsed_s": 200.28,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 200279,
+      "grid": [
+        10,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_34_table_1_autoContrast_0.jpeg",
+      "elapsed_s": 225.02,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 225017,
+      "grid": [
+        10,
+        16
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1.jpeg",
+      "elapsed_s": 276.73,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 276728,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_auGraphyAugmentation_delaunayTessellationAugmentation_0.jpeg",
+      "elapsed_s": 239.79,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 239784,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_auGraphyAugmentation_delaunayTessellationAugmentation_2.jpeg",
+      "elapsed_s": 182.21,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 182211,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_auGraphyAugmentation_lightingGradientAugmentation_0.jpeg",
+      "elapsed_s": 211.15,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 211145,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_auGraphyAugmentation_lightingGradientAugmentation_2.jpeg",
+      "elapsed_s": 196.23,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 196230,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_auGraphyAugmentation_photocopyAugmentation_0.jpeg",
+      "elapsed_s": 191.63,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 191629,
+      "grid": [
+        9,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_auGraphyAugmentation_photocopyAugmentation_1.jpeg",
+      "elapsed_s": 283.97,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 283971,
+      "grid": [
+        10,
+        16
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_auGraphyAugmentation_photocopyAugmentation_2.jpeg",
+      "elapsed_s": 228.39,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 228389,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_auGraphyAugmentation_photocopyAugmentation_3.jpeg",
+      "elapsed_s": 270.73,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 270730,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_auGraphyAugmentation_reflectedLightAugmentation_3.jpeg",
+      "elapsed_s": 220.44,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 220433,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_autoContrast_0.jpeg",
+      "elapsed_s": 199.56,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 199552,
+      "grid": [
+        10,
+        15
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_17_table_1.jpeg",
+      "elapsed_s": 307.63,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 307629,
+      "grid": [
+        7,
+        40
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_18_table_1.jpeg",
+      "elapsed_s": 312.0,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 312002,
+      "grid": [
+        7,
+        34
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_21_table_1.jpeg",
+      "elapsed_s": 282.88,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 282881,
+      "grid": [
+        7,
+        34
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_22_table_1.jpeg",
+      "elapsed_s": 339.59,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 339589,
+      "grid": [
+        7,
+        40
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_28_table_1.jpeg",
+      "elapsed_s": 341.86,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 341858,
+      "grid": [
+        7,
+        36
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_29_table_1.jpeg",
+      "elapsed_s": 297.7,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 297693,
+      "grid": [
+        8,
+        35
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_33_table_1.jpeg",
+      "elapsed_s": 299.95,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 299949,
+      "grid": [
+        7,
+        40
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_34_table_1.jpeg",
+      "elapsed_s": 239.92,
+      "status": 200,
+      "ok": true,
+      "steps": 4,
+      "server_ms": 239916,
+      "grid": [
+        7,
+        41
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 4,
+        "ok": true
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_35_table_1.jpeg",
+      "elapsed_s": 328.37,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 328362,
+      "grid": [
+        7,
+        35
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_40_table_1.jpeg",
+      "elapsed_s": 326.45,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 326450,
+      "grid": [
+        7,
+        33
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_41_table_1.jpeg",
+      "elapsed_s": 329.3,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 329296,
+      "grid": [
+        7,
+        37
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_42_table_1.jpeg",
+      "elapsed_s": 311.65,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 311648,
+      "grid": [
+        7,
+        38
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_43_table_1.jpeg",
+      "elapsed_s": 188.65,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 188611,
+      "grid": [
+        7,
+        11
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_44_table_1.jpeg",
+      "elapsed_s": 167.81,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 167752,
+      "grid": [
+        7,
+        12
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_48_table_1.jpeg",
+      "elapsed_s": 157.85,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 157808,
+      "grid": [
+        6,
+        14
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_49_table_1.jpeg",
+      "elapsed_s": 279.54,
+      "status": 200,
+      "ok": true,
+      "steps": 5,
+      "server_ms": 279527,
+      "grid": [
+        7,
+        43
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 5,
+        "ok": true
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_53_table_1.jpeg",
+      "elapsed_s": 253.66,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 253645,
+      "grid": [
+        7,
+        40
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_55_table_1.jpeg",
+      "elapsed_s": 224.44,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 224436,
+      "grid": [
+        7,
+        21
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_56_table_1.jpeg",
+      "elapsed_s": 188.85,
+      "status": 200,
+      "ok": true,
+      "steps": 4,
+      "server_ms": 188833,
+      "grid": [
+        7,
+        25
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 4,
+        "ok": true
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_6_table_1.jpeg",
+      "elapsed_s": 118.65,
+      "status": 200,
+      "ok": true,
+      "steps": 3,
+      "server_ms": 118634,
+      "grid": [
+        7,
+        11
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 3,
+        "ok": true
+      }
+    },
+    {
+      "image": "PQCdocumentsUPLOAD_page_9_table_1.jpeg",
+      "elapsed_s": 109.6,
+      "status": 200,
+      "ok": true,
+      "steps": 5,
+      "server_ms": 109557,
+      "grid": [
+        7,
+        24
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 5,
+        "ok": true
+      }
+    },
+    {
+      "image": "PRE-QUALIFICATION-CRITERIA_page_13_table_1.jpeg",
+      "elapsed_s": 40.85,
+      "status": 200,
+      "ok": true,
+      "steps": 4,
+      "server_ms": 40849,
+      "grid": [
+        7,
+        5
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 0.95,
+        "steps": 4,
+        "ok": true
+      }
+    },
+    {
+      "image": "PREQUALIFICAT_page_2_table_1.jpeg",
+      "elapsed_s": 87.39,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 87377,
+      "grid": [
+        7,
+        30
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PREQUALIFICAT_page_6_table_1.jpeg",
+      "elapsed_s": 29.9,
+      "status": 200,
+      "ok": true,
+      "steps": 5,
+      "server_ms": 29903,
+      "grid": [
+        6,
+        10
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 5,
+        "ok": true
+      }
+    },
+    {
+      "image": "PREQUALIFICAT_page_7_table_1.jpeg",
+      "elapsed_s": 58.1,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 58096,
+      "grid": [
+        7,
+        21
+      ],
+      "score": {
+        "grid_match": true,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    },
+    {
+      "image": "PREQUALIFICAT_page_9_table_1.jpeg",
+      "elapsed_s": 77.77,
+      "status": 422,
+      "ok": false,
+      "steps": 6,
+      "server_ms": 77732,
+      "grid": [
+        7,
+        30
+      ],
+      "score": {
+        "grid_match": false,
+        "token_match": false,
+        "text_match": null,
+        "steps": 6,
+        "ok": false
+      }
+    }
+  ]
+}
