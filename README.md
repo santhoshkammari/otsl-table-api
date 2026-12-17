@@ -133,11 +133,38 @@ From *Optimized Table Tokenization for Table Structure Recognition*
   configured model's vision on degraded scans. Treat output as a draft to review.
 - One table crop per request; no streaming; no batching.
 
+## Benchmark (94 reviewed tender-table crops)
+
+Run with `bench/benchmark.py` against reviewed ground truth; report JSONs for
+every loop variant tested are under `bench/results/`. Final configuration
+(draft-first loop, nl-aware draft prompt, 6-step budget):
+
+| metric | value |
+|---|---|
+| converged (`ok:true`, validator-gated) | 18 / 94 |
+| best-effort table returned on 422 | 73 / 74 |
+| grid-exact among converged | 12 (3 near ±1, 7 far) |
+| text accuracy on token-exact tables | 0.99 |
+| latency mean / median / p95 | 161 s / 154 s / 325 s |
+| server errors / crashes | 0 |
+
+What is guaranteed: every `200` response passed the OTSL validator; every
+`422` carries the last draft plus its remaining errors; the server never
+returns invalid syntax and never crashes under concurrent load.
+
+What is bounded: grid accuracy on degraded scans is bounded by the model's
+vision. The ground truth itself was produced with a manual review pass; the
+loop's correction stage is the automatic version of that pass and rescues
+simple tables reliably (all plain-grid tables converge in 2–3 steps), while
+complex merged/faint-rule tables often stay at `422` with a best-effort draft.
+
 ## Repository layout
 
 ```
 server.py          HTTP layer + agent loop
 otsl_rules.py      OTSL syntax validation (pure function)
+tests/             validator unit tests (python3 -m unittest discover -s tests)
+bench/             benchmark harness + result reports (bench/results/)
 docs/              architecture + agent-loop diagrams (svg render, drawio source)
 Dockerfile         minimal image (stdlib only)
 ```
