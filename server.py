@@ -336,10 +336,13 @@ LANDING_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8">
 <title>otsl-table-api</title></head>
 <body style="font:14px sans-serif;margin:24px;color:#24292f;max-width:720px">
 <h2>otsl-table-api</h2>
-<p>Upload a table crop; get its structure back as OTSL (arXiv:2305.03393) —
-drawn table, markdown, and JSON.</p>
+<p>Upload a table crop (or paste a path / base64 string); get its structure back as
+OTSL (arXiv:2305.03393) — drawn table, markdown, and JSON.</p>
 <form action="/agentic-table-extraction" method="post" enctype="multipart/form-data">
-  <p><input type="file" name="file" accept="image/*" required></p>
+  <p><input type="file" name="file" accept="image/*"></p>
+  <p>or paste a path / base64:<br>
+     <input type="text" name="image" size="60" style="width:100%"
+            placeholder="/abs/path/table.jpeg  or  base64 string"></p>
   <p>Output: <select name="output">
      <option value="html" selected>html (drawn table)</option>
      <option value="markdown">markdown</option>
@@ -492,13 +495,18 @@ async def agentic_table_extraction(request: Request):
     if content_type.startswith("multipart/form-data"):
         form = await request.form()
         upload = form.get("file")
-        if upload is None:
-            return JSONResponse(status_code=400,
-                                content={"ok": False, "error": "no 'file' part in upload"})
+        # browsers send an empty file part when nothing is selected; ignore it
+        body = await upload.read() if upload is not None else b""
+        if body:
+            content_type = upload.content_type or "image/jpeg"
+        elif form.get("image"):
+            body = json.dumps({"image": form.get("image")}).encode()
+            content_type = "application/json"
+        else:
+            return JSONResponse(status_code=400, content={
+                "ok": False, "error": "provide a 'file' upload or an 'image' path/base64"})
         if form.get("output"):
             style, explicit = form.get("output"), True
-        body = await upload.read()
-        content_type = upload.content_type or "image/jpeg"
     else:
         body = await request.body()
         if not explicit:
