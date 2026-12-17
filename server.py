@@ -3,10 +3,10 @@
 
 POST /agentic-table-extraction accepts a table crop (base64 string, file path, or
 raw image bytes) and returns its structure as OTSL (arXiv:2305.03393). The agent
-loop runs against any OpenAI-compatible chat endpoint (vLLM, TGI, llama.cpp, ...):
-a one-shot draft, then a local OTSL syntax validator checks it, reported errors
-are fed back (with the validate_otsl tool available) until the draft validates,
-then a visual re-examination pass confirms grid and transcription.
+runs on the OpenAI Agents SDK (Agent/Runner/function_tool) against any
+OpenAI-compatible chat endpoint (vLLM, TGI, ...): a tool-free draft, then a
+corrector agent with tools (validate_otsl, crop_region, zoom_region) that fixes
+validator errors until the table validates, then a visual re-examination pass.
 
 Interactive API docs: http://host:port/docs (FastAPI auto-generated).
 
@@ -14,7 +14,8 @@ Environment configuration (nothing is hardcoded; all of it is input-time changea
   OTSL_BASE_URL    required  OpenAI-compatible base URL, e.g. https://host/v1
   OTSL_API_KEY    optional  bearer token sent to the chat endpoint
   OTSL_MODEL_ID   optional  model id; when unset it is auto-detected from {base}/models
-  OTSL_MAX_STEPS  optional  agent loop budget, default 6
+  OTSL_MAX_STEPS  optional  outer correction rounds, default 3
+  OTSL_MAX_TURNS  optional  agent turns (tool iterations) per round, default 10
   OTSL_MAX_TOKENS optional  per-call completion cap, default 16384
   OTSL_TEMPERATURE optional  sampling temperature, default 0 (greedy)
   OTSL_THINKING   optional  "1" asks the server for reasoning tokens, default "0"
@@ -31,6 +32,7 @@ Browsers sending Accept: text/html get the rendered page automatically.
 
 Dependencies: fastapi, uvicorn (pip install -r requirements.txt).
 """
+import asyncio
 import base64
 import json
 import logging
@@ -42,9 +44,12 @@ import time
 import urllib.request
 
 import uvicorn
+from agents import (Agent, ModelSettings, OpenAIChatCompletionsModel, Runner,
+                    function_tool, set_tracing_disabled)
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.openapi.utils import get_openapi
+from openai import AsyncOpenAI
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 from typing import List, Optional
@@ -61,15 +66,6 @@ Rules: row 0 no ucel/xcel; col 0 no lcel/xcel (ucel allowed); lcel left-neighbou
 {xcel,ucel}, up-neighbour in {xcel,lcel}; fcel text non-empty, ecel text "".
 WORKFLOW: call validate_otsl on your draft, fix the errors it reports, call it again; only
 when it reports valid, reply with ONLY the final JSON object (no prose, no fences)."""
-
-TOOLS = [{"type": "function", "function": {
-    "name": "validate_otsl",
-    "description": "Check an OTSL table JSON against the arXiv:2305.03393 syntax rules "
-                   "(token vocabulary, rectangular grid, nl row terminators, merge "
-                   "neighbour rules, fcel/ecel text rules). Returns {valid, errors}. "
-                   "Call it before answering.",
-    "parameters": {"type": "object", "properties": {"json": {"type": "object"}},
-                  "required": ["json"]}}}]
 
 DRAFT_PROMPT = """This image is a crop of one table from an Indian tender/PQC document. Output the table structure as OTSL (Optimized Table Tokenization, arXiv:2305.03393). Reply with ONLY a JSON object:
 {"cols": <grid column count>, "rows": <grid row count>, "cells": [{"token": "fcel|ecel|lcel|ucel|xcel|nl", "text": "<cell content, empty string if none>"}]}
@@ -103,9 +99,6 @@ def grid_summary(t):
                                             len(t.get("cells") or []))
 
 
-def chat_url():
-    return env("OTSL_BASE_URL", "").rstrip("/") + "/chat/completions"
-
 
 def resolve_model(requested=None):
     if requested:
@@ -121,27 +114,135 @@ def resolve_model(requested=None):
     return data[0]["id"]
 
 
-def chat(messages, model, with_tools=True):
-    body = {"model": model,
-            "max_tokens": int(env("OTSL_MAX_TOKENS", "16384")),
-            "temperature": float(env("OTSL_TEMPERATURE", "0")),
-            "chat_template_kwargs": {"enable_thinking": env("OTSL_THINKING", "0") == "1"},
-            "messages": messages}
-    if with_tools:
-        body["tools"] = TOOLS
-    headers = {"Content-Type": "application/json"}
-    key = env("OTSL_API_KEY")
-    if key:
-        headers["Authorization"] = "Bearer " + key
-    req = urllib.request.Request(chat_url(), data=json.dumps(body).encode(), headers=headers)
-    log.debug("chat -> %s model=%s tools=%s msgs=%d temp=%s", chat_url(), model,
-              with_tools, len(messages), body["temperature"])
-    with urllib.request.urlopen(req, timeout=300) as r:
-        msg = json.load(r)["choices"][0]["message"]
-    log.debug("chat <- content %s | tool_calls: %s",
-              brief(msg.get("content")),
-              [c["function"]["name"] for c in (msg.get("tool_calls") or [])] or "none")
-    return msg
+set_tracing_disabled(True)
+
+
+def sdk_client():
+    return AsyncOpenAI(base_url=env("OTSL_BASE_URL", ""),
+                      api_key=env("OTSL_API_KEY") or "unused")
+
+
+def model_settings():
+    return ModelSettings(
+        temperature=float(env("OTSL_TEMPERATURE", "0")),
+        max_tokens=int(env("OTSL_MAX_TOKENS", "16384")),
+        extra_body={"chat_template_kwargs":
+                    {"enable_thinking": env("OTSL_THINKING", "0") == "1"}})
+
+
+def image_items(image_b64, text):
+    """SDK input items: one image + one instruction, as the first user turn."""
+    return [{"role": "user", "content": [
+        {"type": "input_image",
+         "image_url": "data:image/jpeg;base64," + image_b64},
+        {"type": "input_text", "text": text}]}]
+
+
+def run_once(build_agent, items, max_turns):
+    """One SDK agent session with a fresh client; returns (final_text, history)."""
+    client = sdk_client()
+    agent = build_agent(client)
+    log.debug("agent %s: run (max_turns=%d, items=%d)", agent.name, max_turns, len(items))
+
+    async def _run():
+        try:
+            res = await Runner.run(agent, items, max_turns=max_turns)
+            return res.final_output, res.to_input_list()
+        finally:
+            await client.close()
+    text, history = asyncio.run(_run())
+    log.debug("agent %s: done -> %s", agent.name, brief(text))
+    return text, history
+
+
+def make_drafter(model_name):
+    """Phase 1/3 agent: reads the image, no tools (tools induce empty placeholder
+    calls on this model family — benchmarked)."""
+    def build(client):
+        return Agent(name="otsl-drafter", instructions=SYSTEM,
+                    model=OpenAIChatCompletionsModel(openai_client=client,
+                                                    model=model_name),
+                    model_settings=model_settings())
+    return build
+
+
+CORRECTOR_SYSTEM = """You are fixing an invalid OTSL table draft for the same image.
+Tools:
+- validate_otsl(json): syntax-check a candidate OTSL table, returns {valid, errors}.
+  Call it on your fix before answering.
+- crop_region(x, y, w, h) / zoom_region(x, y, w, h): transcribe a pixel region of the
+  table image (zoom for small or degraded text) when cells are unreadable.
+When the table validates, reply with ONLY the final JSON object (no prose, no fences)."""
+
+REEXAM_PROMPT = ("Re-examine the image against this draft: check the grid count, every "
+                "merge and every cell text verbatim (incl. Devanagari). If the draft is "
+                "wrong anywhere, reply with ONLY the corrected JSON object; if fully "
+                "correct, reply with ONLY the same JSON object.")
+
+
+def make_corrector(image_b64, model_name):
+    """Phase 2 agent factory: SDK Agent with validate_otsl + crop/zoom tools."""
+    raw = base64.b64decode(image_b64)
+
+    def _region(x, y, w, h, scale):
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        box = (max(0, int(x)), max(0, int(y)),
+               min(im.width, int(x) + int(w)), min(im.height, int(y) + int(h)))
+        if box[2] <= box[0] or box[3] <= box[1]:
+            return None
+        crop = im.crop(box)
+        if scale > 1:
+            crop = crop.resize((crop.width * scale, crop.height * scale), Image.LANCZOS)
+        buf = io.BytesIO()
+        crop.save(buf, format="JPEG", quality=90)
+        return base64.b64encode(buf.getvalue()).decode()
+
+    async def _transcribe(client, x, y, w, h, scale):
+        b64 = await asyncio.to_thread(_region, x, y, w, h, scale)
+        if not b64:
+            return "region out of bounds"
+        msg = await client.chat.completions.create(
+            model=model_name, max_tokens=2048, temperature=0,
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+            messages=[{"role": "user", "content": [
+                {"type": "image_url",
+                 "image_url": {"url": "data:image/jpeg;base64," + b64}},
+                {"type": "text", "text":
+                    "Transcribe this table fragment: every row on one line, cells "
+                    "separated by ' | ', empty cells as ''. Reading order only."}]}])
+        return msg.choices[0].message.content or "(no text)"
+
+    def build(client):
+        @function_tool
+        async def validate_otsl(json_str: str) -> str:
+            """Check an OTSL table JSON (passed as a string) against the syntax
+            rules; returns {valid, errors}."""
+            try:
+                cand = json.loads(json_str)
+            except ValueError:
+                return json.dumps({"valid": False,
+                                  "errors": ["tool argument is not valid JSON"]})
+            errs = validate_table(cand) if cand else ["empty draft"]
+            return json.dumps({"valid": not errs, "errors": errs}, ensure_ascii=False)
+
+        @function_tool
+        async def crop_region(x: int, y: int, w: int, h: int) -> str:
+            """Transcribe a pixel region (x, y, width, height) of the table image."""
+            return await _transcribe(client, x, y, w, h, 1)
+
+        @function_tool
+        async def zoom_region(x: int, y: int, w: int, h: int) -> str:
+            """Transcribe a pixel region at 2x magnification (small/degraded text)."""
+            return await _transcribe(client, x, y, w, h, 2)
+
+        return Agent(name="otsl-corrector", instructions=CORRECTOR_SYSTEM,
+                     model=OpenAIChatCompletionsModel(openai_client=client,
+                                                     model=model_name),
+                     tools=[validate_otsl, crop_region, zoom_region],
+                     model_settings=model_settings())
+    return build
 
 
 def extract_json(text):
@@ -191,46 +292,19 @@ def repair_json(text):
     return None
 
 
-def reexamine(image_b64, draft, model):
-    """Visual re-examination: re-read the image against the draft, return corrected JSON."""
+def finalize(drafter, image_b64, draft, steps):
+    """Phase 3: visual re-examination by the drafter agent, then the response."""
     log.debug("phase 3: re-examining image against draft %s", grid_summary(draft))
-    messages = [
-        {"role": "system", "content": SYSTEM},
-        {"role": "user", "content": [
-            {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image_b64}},
-            {"type": "text", "text": "Draft OTSL: " + json.dumps(draft, ensure_ascii=False)}]},
-        {"role": "assistant", "content": json.dumps(draft, ensure_ascii=False)},
-        {"role": "user", "content":
-            "Re-examine the image against this draft: check the grid count, every merge and "
-            "every cell text verbatim (incl. Devanagari). If the draft is wrong anywhere, "
-            "reply with ONLY the corrected JSON object; if fully correct, reply with ONLY the "
-            "same JSON object."},
-    ]
-    return extract_json(chat(messages, model, with_tools=False).get("content"))
-
-
-def one_shot_draft(image_b64, model):
-    """Phase 1: single no-tools draft call (tools induce empty placeholder calls)."""
-    log.debug("phase 1: one-shot draft, model=%s, image ~%d bytes", model,
-              len(image_b64) * 3 // 4)
-    messages = [{"role": "user", "content": [
-        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image_b64}},
-        {"type": "text", "text": DRAFT_PROMPT}]}]
-    draft = extract_json(chat(messages, model, with_tools=False).get("content"))
-    log.debug("phase 1: draft %s", grid_summary(draft) if draft else "unparseable")
-    return draft
-
-
-def finalize(image_b64, draft, model, steps):
-    """Phase 3: visual re-examination, then the response."""
-    checked = reexamine(image_b64, draft, model)
-    ok_checked = bool(checked) and not validate_table(checked)
-    if ok_checked:
+    items = image_items(image_b64, "Draft OTSL: " + json.dumps(draft, ensure_ascii=False))
+    items += [{"role": "assistant", "content": json.dumps(draft, ensure_ascii=False)},
+              {"role": "user", "content": REEXAM_PROMPT}]
+    text, _ = run_once(drafter, items, 1)
+    checked = extract_json(text)
+    if checked and not validate_table(checked):
         draft = checked
         log.debug("phase 3: re-examination replaced the draft (%s)", grid_summary(draft))
     else:
-        log.debug("phase 3: re-examination kept the draft (checked=%s, valid=%s)",
-                  bool(checked), ok_checked)
+        log.debug("phase 3: re-examination kept the draft")
     return {"ok": True, "table": draft, "steps": steps, "errors": []}
 
 
@@ -250,95 +324,67 @@ def correction_prompt(errs):
 
 
 def extract_table(image_b64, model):
-    max_steps = int(env("OTSL_MAX_STEPS", "6"))
-    log.debug("loop start: model=%s budget=%d steps, image ~%d bytes", model,
-              max_steps, len(image_b64) * 3 // 4)
-    draft = one_shot_draft(image_b64, model)
+    max_rounds = int(env("OTSL_MAX_STEPS", "3"))
+    max_turns = int(env("OTSL_MAX_TURNS", "10"))
+    drafter = make_drafter(model)
+    log.debug("loop start: model=%s rounds<=%d turns/round<=%d, image ~%d bytes",
+              model, max_rounds, max_turns, len(image_b64) * 3 // 4)
+    # Phase 1: single tool-free draft (tools induce empty placeholder calls here)
+    draft_text, _ = run_once(drafter, image_items(image_b64, DRAFT_PROMPT), 1)
+    draft = extract_json(draft_text)
+    log.debug("phase 1: draft %s", grid_summary(draft) if draft else "unparseable")
     steps = 1
     if draft is not None:
         errs = validate_table(draft)
         if not errs:
-            log.debug("loop: draft VALID at step 1 -> finalize")
-            return finalize(image_b64, draft, model, steps)
+            log.debug("loop: draft VALID -> finalize")
+            return finalize(drafter, image_b64, draft, steps)
         log.debug("loop: draft INVALID: %s", "; ".join(errs[:8]))
-        messages = [
-            {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": [
-                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image_b64}},
-                {"type": "text", "text": "Draft OTSL: " + json.dumps(draft, ensure_ascii=False)}]},
-            {"role": "assistant", "content": json.dumps(draft, ensure_ascii=False)},
-            {"role": "user", "content": correction_prompt(errs)},
-        ]
+        items = image_items(image_b64, "Draft OTSL: " + json.dumps(draft, ensure_ascii=False))
+        items += [{"role": "assistant", "content": json.dumps(draft, ensure_ascii=False)},
+                  {"role": "user", "content": correction_prompt(errs)}]
     else:
-        messages = [
-            {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": [
-                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image_b64}},
-                {"type": "text", "text":
-                    "Your previous reply was not a JSON object. Extract this table as OTSL "
-                    "(rules in your instructions). Call validate_otsl until valid, then reply "
-                    "with ONLY the final JSON object."}]},
-        ]
-    last = draft
-    prev_dump = None
-    while steps < max_steps:
-        steps += 1
-        log.debug("loop: correction step %d/%d", steps, max_steps)
-        msg = chat(messages, model)
-        calls = msg.get("tool_calls") or []
-        if calls:
-            messages.append({"role": "assistant", "content": msg.get("content") or "",
-                            "tool_calls": calls})
-            for c in calls:
-                if c["function"]["name"] == "validate_otsl":
-                    try:
-                        cand = (json.loads(c["function"]["arguments"]).get("json")) or {}
-                        log.debug("loop: tool validate_otsl(%s)", brief(cand))
-                        errs = validate_table(cand) if cand else ["empty draft"]
-                    except ValueError:
-                        errs = ["tool arguments are not valid JSON"]
-                    if not errs:
-                        log.debug("loop: tool candidate VALID at step %d -> finalize", steps)
-                        return finalize(image_b64, cand, model, steps)
-                    log.debug("loop: tool candidate INVALID: %s", "; ".join(errs[:5]))
-                    result = {"valid": False, "errors": errs}
-                else:
-                    log.debug("loop: unknown tool requested: %s",
-                              c["function"].get("name"))
-                    result = {"valid": False, "errors": ["unknown tool"]}
-                messages.append({"role": "tool", "tool_call_id": c["id"],
-                                "content": json.dumps(result, ensure_ascii=False)})
-            continue
-        cand = extract_json(msg.get("content"))
+        items = image_items(image_b64,
+                            "Your previous reply was not a JSON object. Extract this table "
+                            "as OTSL (rules in your instructions). Validate your fix with "
+                            "validate_otsl, then reply with ONLY the final JSON object.")
+    # Phase 2: SDK agent with tools; each round is one Runner.run session, the
+    # validator errors (or the repeat-nudge) go back in as the next user turn.
+    corrector = make_corrector(image_b64, model)
+    last, prev_dump = draft, None
+    for rnd in range(1, max_rounds + 1):
+        log.debug("loop: correction round %d/%d", rnd, max_rounds)
+        text, items = run_once(corrector, items, max_turns)
+        cand = extract_json(text)
         if cand:
             last = cand
             errs = validate_table(cand)
             dump = json.dumps(cand, sort_keys=True)
-            log.debug("loop: step %d reply %s", steps,
+            log.debug("loop: round %d reply %s", rnd,
                       "VALID -> finalize" if not errs else "INVALID: " + "; ".join(errs[:5]))
             if not errs:
-                return finalize(image_b64, cand, model, steps)
-            messages.append(msg)
+                return finalize(drafter, image_b64, cand, steps + rnd)
             if dump == prev_dump:
-                log.debug("loop: step %d repeated the previous reply verbatim; "
-                          "sending a stricter nudge", steps)
-                messages.append({"role": "user", "content":
+                log.debug("loop: round %d repeated the previous reply verbatim; "
+                          "sending a stricter nudge", rnd)
+                items.append({"role": "user", "content":
                     "You sent the SAME invalid JSON again. Stop re-sending it. "
                     "Concrete errors to fix: " + "; ".join(errs[:5]) +
                     ". Re-read the image row by row (every horizontal line of the "
-                    "table is one row) and output a DIFFERENT, corrected JSON object."})
+                    "table is one row), use crop_region/zoom_region on unclear "
+                    "areas, and output a DIFFERENT, corrected JSON object."})
             else:
-                messages.append({"role": "user", "content": correction_prompt(errs)})
+                items.append({"role": "user", "content": correction_prompt(errs)})
             prev_dump = dump
         else:
-            log.debug("loop: step %d reply had no JSON object", steps)
-            messages.append(msg)
-            messages.append({"role": "user", "content":
-                "No JSON found. Reply with ONLY the OTSL JSON object."})
-    errs = validate_table(last) if last else ["no valid OTSL output in %d steps" % max_steps]
-    log.debug("loop: EXHAUSTED budget (%d steps), best-effort %s, errors: %s",
-              steps, grid_summary(last), "; ".join(errs[:5]))
-    return {"ok": False, "table": last, "steps": steps, "errors": errs}
+            log.debug("loop: round %d reply had no JSON object", rnd)
+            items.append({"role": "user",
+                          "content": "No JSON found. Reply with ONLY the OTSL JSON object."})
+    errs = (validate_table(last) if last
+            else ["no valid OTSL output in %d rounds" % max_rounds])
+    log.debug("loop: EXHAUSTED (%d rounds), best-effort %s, errors: %s",
+              max_rounds, grid_summary(last), "; ".join(errs[:5]))
+    return {"ok": False, "table": last, "steps": steps + max_rounds, "errors": errs}
 
 
 def load_image(body, content_type):

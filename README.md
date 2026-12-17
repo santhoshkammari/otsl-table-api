@@ -33,25 +33,31 @@ Connection settings (base URL, API key, model id, loop budget, temperature, thin
 listen address) all come from the environment — see [Configuration](#configuration).
 Draw.io source of the diagram: `docs/architecture.drawio`.
 
-## Agent loop
+## Agent loop (OpenAI Agents SDK)
 
 ![Agent loop](docs/agent-loop.svg)
 
-1. Request arrives; image is attached to the first user message.
-2. **Phase 1 — draft:** a single no-tools completion (extraction prompt) produces the
-   first OTSL JSON. Tools stay out of this call: with tools attached the model tends to
-   burn the step on an empty placeholder validation call.
-3. The local validator checks the draft. Valid → continue to re-examination.
-4. **Phase 2 — correction (only when invalid):** the error list is fed back with the
-   image; the model may call `validate_otsl` on its own fix. Repeats until valid,
-   bounded by `OTSL_MAX_STEPS`.
-5. **Phase 3 — re-examination:** one visual round re-reads the image against the draft
-   (grid count, merges, verbatim text) and may correct it.
-6. Response is emitted; `meta` carries model, step count, input source, elapsed ms,
-   remaining errors.
+The service runs on the **OpenAI Agents SDK** (`Agent`, `Runner`, `function_tool`)
+against any OpenAI-compatible chat server:
 
-The loop budget (`OTSL_MAX_STEPS`, default 6) bounds the cost; on exhaustion a validated
-intermediate draft is returned only if it passes the validator, otherwise `422`.
+1. Request arrives; image is attached to the first user message.
+2. **Phase 1 — draft:** one `otsl-drafter` agent turn, no tools (with tools attached
+   this model family tends to burn the turn on an empty placeholder call).
+3. The local validator checks the draft. Valid → continue to re-examination.
+4. **Phase 2 — correction (only when invalid):** an `otsl-corrector` agent session
+   (`Runner.run`, up to `OTSL_MAX_TURNS` turns, default 10) with three tools:
+   - `validate_otsl(json_str)` — syntax-checks a candidate, returns `{valid, errors}`
+   - `crop_region(x, y, w, h)` / `zoom_region(x, y, w, h)` — transcribe a pixel
+     region of the image (2× when zoomed), for degraded or tiny cells
+   Validator errors (or a stricter nudge when the model repeats itself verbatim)
+   go back in as the next user turn; up to `OTSL_MAX_STEPS` rounds (default 3).
+5. **Phase 3 — re-examination:** one drafter turn re-reads the image against the
+   draft (grid count, merges, verbatim text) and may correct it.
+6. Response is emitted; `meta` carries model, round/step count, input source,
+   elapsed ms, remaining errors.
+
+On exhaustion a validated intermediate draft is returned only if it passes the
+validator, otherwise `422`.
 
 ## Quick start
 
@@ -131,7 +137,8 @@ Response (`200`):
 | `OTSL_BASE_URL` | — (required) | OpenAI-compatible base URL |
 | `OTSL_API_KEY` | unset | bearer token for the chat endpoint |
 | `OTSL_MODEL_ID` | auto-detect | model id; unset ⇒ first id from `{base}/models` |
-| `OTSL_MAX_STEPS` | 6 | agent loop budget |
+| `OTSL_MAX_STEPS` | 3 | outer correction rounds |
+| `OTSL_MAX_TURNS` | 10 | agent turns (tool iterations) per correction round |
 | `OTSL_MAX_TOKENS` | 16384 | per-call completion cap |
 | `OTSL_TEMPERATURE` | 0 | sampling temperature |
 | `OTSL_THINKING` | 0 | `1` requests reasoning tokens when the server supports them |

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Agent-loop tests: draft validation, correction prompts, repeat-nudge, convergence.
+"""Agent-loop tests on the OpenAI Agents SDK refactor.
 
-The chat endpoint is mocked, so the loop's decisions are deterministic.
+server.run_once(build_agent, items, max_turns) is the single SDK boundary, so we
+fake it with scripted per-agent replies: the orchestration (draft -> correction
+rounds -> repeat-nudge -> finalize) is tested deterministically, no LLM needed.
 """
 import json
 import os
@@ -11,6 +13,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import server
 
+B64 = "aGk="
 VALID = {"cols": 1, "rows": 1,
          "cells": [{"token": "fcel", "text": "a"}, {"token": "nl", "text": ""}]}
 INVALID_ROW_WIDTH = {"cols": 1, "rows": 1,
@@ -23,106 +26,107 @@ INVALID_OTHER = {"cols": 2, "rows": 1,
                            {"token": "nl", "text": ""}]}
 
 
-def fake_chat(replies):
-    """Return (fake_chat, calls); replies[i] is used for call i, last one repeats.
-    Snapshots each messages list (the loop mutates it in place afterwards)."""
+def fake_run(scripts):
+    """scripts: {agent_name: [reply, ...]} — last reply repeats. Records calls."""
     calls = []
 
-    def fake(messages, model, with_tools=True):
-        calls.append(list(messages))
-        r = replies[min(len(calls) - 1, len(replies) - 1)]
-        return {"role": "assistant",
-                "content": r if isinstance(r, str) else json.dumps(r)}
-    return fake, calls
+    def run(build_agent, items, max_turns):
+        agent = build_agent(None)          # builders only need the name at fake time
+        script = scripts[agent.name]
+        n = sum(1 for c in calls if c[0] == agent.name)
+        calls.append((agent.name, items))
+        return script[min(n, len(script) - 1)], list(items)
+    return run, calls
+
+
+def last_user(items):
+    for m in reversed(items):
+        if m.get("role") == "user":
+            return str(m.get("content"))
+    return ""
 
 
 class LoopTests(unittest.TestCase):
     def setUp(self):
-        self._orig = server.chat
+        self._orig = server.run_once
+        os.environ.pop("OTSL_MAX_STEPS", None)
+        os.environ.pop("OTSL_MAX_TURNS", None)
 
     def tearDown(self):
-        server.chat = self._orig
+        server.run_once = self._orig
 
-    def test_draft_valid_converges_immediately(self):
-        server.chat, calls = fake_chat([VALID])
-        out = server.extract_table("aGk=", "m")
-        self.assertTrue(out["ok"])
-        self.assertEqual(out["steps"], 1)          # draft only (re-check is free)
+    def patch(self, scripts):
+        server.run_once, self.calls = fake_run(scripts)
+        return self.calls
 
-    def test_draft_invalid_then_valid_correction(self):
-        server.chat, calls = fake_chat([INVALID_ROW_WIDTH, VALID])
-        out = server.extract_table("aGk=", "m")
+    def test_draft_valid_converges(self):
+        calls = self.patch({"otsl-drafter": [json.dumps(VALID)],
+                            "otsl-corrector": []})
+        out = server.extract_table(B64, "m")
         self.assertTrue(out["ok"])
-        self.assertEqual(out["steps"], 2)          # draft + 1 correction
-        # the correction turn must carry the validator errors
-        nudge = calls[1][-1]["content"]
-        self.assertIn("validator rejected", nudge)
+        self.assertEqual(out["steps"], 1)
+        self.assertEqual([c[0] for c in calls], ["otsl-drafter", "otsl-drafter"])
+
+    def test_draft_invalid_then_correction_valid(self):
+        calls = self.patch({"otsl-drafter": [json.dumps(INVALID_ROW_WIDTH),
+                                             json.dumps(VALID)],
+                            "otsl-corrector": [json.dumps(VALID)]})
+        out = server.extract_table(B64, "m")
+        self.assertTrue(out["ok"])
+        self.assertEqual(out["steps"], 2)
+        # the corrector's first turn must carry the validator errors
+        self.assertIn("validator rejected", last_user(calls[1][1]))
 
     def test_repeated_reply_triggers_stricter_nudge(self):
-        server.chat, calls = fake_chat([INVALID_ROW_WIDTH])   # same reply forever
-        out = server.extract_table("aGk=", "m")
+        bad = json.dumps(INVALID_ROW_WIDTH)
+        os.environ["OTSL_MAX_STEPS"] = "3"
+        calls = self.patch({"otsl-drafter": [bad], "otsl-corrector": [bad]})
+        out = server.extract_table(B64, "m")
         self.assertFalse(out["ok"])
-        budget = int(os.environ.get("OTSL_MAX_STEPS", "6"))
-        self.assertEqual(out["steps"], budget)     # exhausted, no early stop
-        nudges = [m["content"] for m in calls[-1]
-                  if m["role"] == "user" and "SAME invalid JSON" in m.get("content", "")]
-        self.assertTrue(nudges, "repeat-nudge message never sent")
+        self.assertEqual(out["steps"], 4)      # draft + 3 rounds
+        self.assertEqual(len(calls), 4)
+        # round 2 gets the plain prompt; rounds 2+3 outputs repeat -> round 3+ nudged
+        self.assertIn("validator rejected", last_user(calls[2][1]))
+        self.assertIn("SAME invalid JSON", last_user(calls[3][1]))
 
     def test_changed_reply_uses_normal_correction_prompt(self):
-        server.chat, calls = fake_chat([INVALID_ROW_WIDTH, INVALID_OTHER])
-        out = server.extract_table("aGk=", "m")
+        calls = self.patch({"otsl-drafter": [json.dumps(INVALID_ROW_WIDTH)],
+                            "otsl-corrector": [json.dumps(INVALID_OTHER),
+                                              json.dumps(INVALID_OTHER)]})
+        out = server.extract_table(B64, "m")
         self.assertFalse(out["ok"])
-        nudge = calls[1][-1]["content"]
-        self.assertIn("validator rejected", nudge)
-        self.assertNotIn("SAME invalid JSON", nudge)
+        self.assertIn("validator rejected", last_user(calls[1][1]))
+        self.assertNotIn("SAME invalid JSON", last_user(calls[1][1]))
 
     def test_unparseable_draft_gets_json_demand(self):
-        server.chat, calls = fake_chat(["sorry, I cannot read this", VALID])
-        out = server.extract_table("aGk=", "m")
+        calls = self.patch({"otsl-drafter": ["sorry, I cannot read this"],
+                            "otsl-corrector": [json.dumps(VALID)]})
+        out = server.extract_table(B64, "m")
         self.assertTrue(out["ok"])
-        self.assertIn("not a JSON object", str(calls[1][-1]))
+        self.assertIn("not a JSON object", last_user(calls[1][1]))
 
-    def test_tool_call_validation_path(self):
-        """Model calls validate_otsl with a valid candidate -> converge."""
-        calls = []
+    def test_budget_respected(self):
+        os.environ["OTSL_MAX_STEPS"] = "2"
+        bad = json.dumps(INVALID_ROW_WIDTH)
+        calls = self.patch({"otsl-drafter": [bad], "otsl-corrector": [bad]})
+        out = server.extract_table(B64, "m")
+        self.assertFalse(out["ok"])
+        self.assertEqual(out["steps"], 3)      # draft + 2 rounds, no more
+        self.assertEqual(len(calls), 3)
 
-        def fake(messages, model, with_tools=True):
-            calls.append(list(messages))
-            if len(calls) == 1:                     # draft: invalid
-                return {"role": "assistant", "content": json.dumps(INVALID_ROW_WIDTH)}
-            if len(calls) == 2:                     # tool call with a valid fix
-                return {"role": "assistant", "content": "",
-                        "tool_calls": [{"id": "c1", "type": "function",
-                                       "function": {"name": "validate_otsl",
-                                                    "arguments": json.dumps({"json": VALID})}}]}
-            return {"role": "assistant", "content": json.dumps(VALID)}
-        server.chat = fake
-        out = server.extract_table("aGk=", "m")
-        self.assertTrue(out["ok"])
-        self.assertEqual(out["steps"], 2)          # draft + tool-validated fix
 
-    def test_tool_call_invalid_gets_errors_back(self):
-        calls = []
+class AgentFactoryTests(unittest.TestCase):
+    def test_drafter_has_no_tools(self):
+        agent = server.make_drafter("m")(None)
+        self.assertEqual(agent.name, "otsl-drafter")
+        self.assertFalse(agent.tools)
 
-        def fake(messages, model, with_tools=True):
-            calls.append(list(messages))
-            if len(calls) == 1:
-                return {"role": "assistant", "content": json.dumps(INVALID_ROW_WIDTH)}
-            if len(calls) == 2:
-                return {"role": "assistant", "content": "",
-                        "tool_calls": [{"id": "c1", "type": "function",
-                                       "function": {"name": "validate_otsl",
-                                                    "arguments": json.dumps(
-                                                        {"json": INVALID_OTHER})}}]}
-            if len(calls) == 3:
-                tool_msg = calls[2][-1]
-                self.assertEqual(tool_msg["role"], "tool")
-                self.assertIn('"valid": false', tool_msg["content"])  # errors returned
-                return {"role": "assistant", "content": json.dumps(VALID)}
-            return {"role": "assistant", "content": json.dumps(VALID)}
-        server.chat = fake
-        out = server.extract_table("aGk=", "m")
-        self.assertTrue(out["ok"])
+    def test_corrector_has_validator_and_image_tools(self):
+        import base64 as b64mod
+        agent = server.make_corrector(b64mod.b64encode(b"x").decode(), "m")(None)
+        self.assertEqual(agent.name, "otsl-corrector")
+        self.assertEqual(sorted(t.name for t in agent.tools),
+                         ["crop_region", "validate_otsl", "zoom_region"])
 
 
 if __name__ == "__main__":
