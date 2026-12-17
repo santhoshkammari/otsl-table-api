@@ -136,6 +136,7 @@ Response (`200`):
 | `OTSL_TEMPERATURE` | 0 | sampling temperature |
 | `OTSL_THINKING` | 0 | `1` requests reasoning tokens when the server supports them |
 | `OTSL_OUTPUT` | json | default output style: json / markdown / html / all |
+| `OTSL_LOG_LEVEL` | INFO | `DEBUG` traces the whole agent loop: image size, draft summaries, validator errors, per-step model calls, final decision |
 | `OTSL_HOST` / `OTSL_PORT` | `0.0.0.0` / `8097` | listen address |
 
 Per-request model override: add `"model": "<id>"` to the JSON body.

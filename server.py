@@ -22,6 +22,9 @@ Environment configuration (nothing is hardcoded; all of it is input-time changea
   OTSL_PORT       optional  listen port, default 8097
   OTSL_OUTPUT     optional  default output style: json (default), markdown,
                     html (rendered page: image + drawn table), or all
+  OTSL_LOG_LEVEL  optional  DEBUG for full agent-loop traces (image bytes,
+                    draft summaries, validator errors, per-step decisions),
+                    default INFO (one line per request)
 A request may also override the model per call with {"model": "<id>"} and the
 output style with {"output": "..."}, ?output=..., or a multipart "output" part.
 Browsers sending Accept: text/html get the rendered page automatically.
@@ -30,6 +33,7 @@ Dependencies: fastapi, uvicorn (pip install -r requirements.txt).
 """
 import base64
 import json
+import logging
 import os
 import pathlib
 import re
@@ -76,6 +80,29 @@ def env(name, default=None):
     return os.environ.get(name, default)
 
 
+log = logging.getLogger("otsl")
+if not log.handlers:
+    _h = logging.StreamHandler(sys.stderr)
+    _h.setFormatter(logging.Formatter("%(asctime)s %(levelname)-7s otsl | %(message)s",
+                                      "%Y-%m-%d %H:%M:%S"))
+    log.addHandler(_h)
+log.setLevel(getattr(logging, (env("OTSL_LOG_LEVEL") or "INFO").upper(), logging.INFO))
+
+
+def brief(obj, limit=300):
+    """One-line, length-capped preview for logs."""
+    s = obj if isinstance(obj, str) else json.dumps(obj, ensure_ascii=False)
+    s = (s or "").replace("\n", " ")
+    return s if len(s) <= limit else s[:limit] + "...(%d chars)" % len(s)
+
+
+def grid_summary(t):
+    if not t:
+        return "None"
+    return "%sx%s grid, %d cell entries" % (t.get("cols"), t.get("rows"),
+                                            len(t.get("cells") or []))
+
+
 def chat_url():
     return env("OTSL_BASE_URL", "").rstrip("/") + "/chat/completions"
 
@@ -107,8 +134,14 @@ def chat(messages, model, with_tools=True):
     if key:
         headers["Authorization"] = "Bearer " + key
     req = urllib.request.Request(chat_url(), data=json.dumps(body).encode(), headers=headers)
+    log.debug("chat -> %s model=%s tools=%s msgs=%d temp=%s", chat_url(), model,
+              with_tools, len(messages), body["temperature"])
     with urllib.request.urlopen(req, timeout=300) as r:
-        return json.load(r)["choices"][0]["message"]
+        msg = json.load(r)["choices"][0]["message"]
+    log.debug("chat <- content %s | tool_calls: %s",
+              brief(msg.get("content")),
+              [c["function"]["name"] for c in (msg.get("tool_calls") or [])] or "none")
+    return msg
 
 
 def extract_json(text):
@@ -160,6 +193,7 @@ def repair_json(text):
 
 def reexamine(image_b64, draft, model):
     """Visual re-examination: re-read the image against the draft, return corrected JSON."""
+    log.debug("phase 3: re-examining image against draft %s", grid_summary(draft))
     messages = [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": [
@@ -177,17 +211,26 @@ def reexamine(image_b64, draft, model):
 
 def one_shot_draft(image_b64, model):
     """Phase 1: single no-tools draft call (tools induce empty placeholder calls)."""
+    log.debug("phase 1: one-shot draft, model=%s, image ~%d bytes", model,
+              len(image_b64) * 3 // 4)
     messages = [{"role": "user", "content": [
         {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image_b64}},
         {"type": "text", "text": DRAFT_PROMPT}]}]
-    return extract_json(chat(messages, model, with_tools=False).get("content"))
+    draft = extract_json(chat(messages, model, with_tools=False).get("content"))
+    log.debug("phase 1: draft %s", grid_summary(draft) if draft else "unparseable")
+    return draft
 
 
 def finalize(image_b64, draft, model, steps):
     """Phase 3: visual re-examination, then the response."""
     checked = reexamine(image_b64, draft, model)
-    if checked and not validate_table(checked):
+    ok_checked = bool(checked) and not validate_table(checked)
+    if ok_checked:
         draft = checked
+        log.debug("phase 3: re-examination replaced the draft (%s)", grid_summary(draft))
+    else:
+        log.debug("phase 3: re-examination kept the draft (checked=%s, valid=%s)",
+                  bool(checked), ok_checked)
     return {"ok": True, "table": draft, "steps": steps, "errors": []}
 
 
@@ -208,12 +251,16 @@ def correction_prompt(errs):
 
 def extract_table(image_b64, model):
     max_steps = int(env("OTSL_MAX_STEPS", "6"))
+    log.debug("loop start: model=%s budget=%d steps, image ~%d bytes", model,
+              max_steps, len(image_b64) * 3 // 4)
     draft = one_shot_draft(image_b64, model)
     steps = 1
     if draft is not None:
         errs = validate_table(draft)
         if not errs:
+            log.debug("loop: draft VALID at step 1 -> finalize")
             return finalize(image_b64, draft, model, steps)
+        log.debug("loop: draft INVALID: %s", "; ".join(errs[:8]))
         messages = [
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": [
@@ -233,8 +280,10 @@ def extract_table(image_b64, model):
                     "with ONLY the final JSON object."}]},
         ]
     last = draft
+    prev_dump = None
     while steps < max_steps:
         steps += 1
+        log.debug("loop: correction step %d/%d", steps, max_steps)
         msg = chat(messages, model)
         calls = msg.get("tool_calls") or []
         if calls:
@@ -244,13 +293,18 @@ def extract_table(image_b64, model):
                 if c["function"]["name"] == "validate_otsl":
                     try:
                         cand = (json.loads(c["function"]["arguments"]).get("json")) or {}
+                        log.debug("loop: tool validate_otsl(%s)", brief(cand))
                         errs = validate_table(cand) if cand else ["empty draft"]
                     except ValueError:
                         errs = ["tool arguments are not valid JSON"]
                     if not errs:
+                        log.debug("loop: tool candidate VALID at step %d -> finalize", steps)
                         return finalize(image_b64, cand, model, steps)
+                    log.debug("loop: tool candidate INVALID: %s", "; ".join(errs[:5]))
                     result = {"valid": False, "errors": errs}
                 else:
+                    log.debug("loop: unknown tool requested: %s",
+                              c["function"].get("name"))
                     result = {"valid": False, "errors": ["unknown tool"]}
                 messages.append({"role": "tool", "tool_call_id": c["id"],
                                 "content": json.dumps(result, ensure_ascii=False)})
@@ -259,15 +313,31 @@ def extract_table(image_b64, model):
         if cand:
             last = cand
             errs = validate_table(cand)
+            dump = json.dumps(cand, sort_keys=True)
+            log.debug("loop: step %d reply %s", steps,
+                      "VALID -> finalize" if not errs else "INVALID: " + "; ".join(errs[:5]))
             if not errs:
                 return finalize(image_b64, cand, model, steps)
             messages.append(msg)
-            messages.append({"role": "user", "content": correction_prompt(errs)})
+            if dump == prev_dump:
+                log.debug("loop: step %d repeated the previous reply verbatim; "
+                          "sending a stricter nudge", steps)
+                messages.append({"role": "user", "content":
+                    "You sent the SAME invalid JSON again. Stop re-sending it. "
+                    "Concrete errors to fix: " + "; ".join(errs[:5]) +
+                    ". Re-read the image row by row (every horizontal line of the "
+                    "table is one row) and output a DIFFERENT, corrected JSON object."})
+            else:
+                messages.append({"role": "user", "content": correction_prompt(errs)})
+            prev_dump = dump
         else:
+            log.debug("loop: step %d reply had no JSON object", steps)
             messages.append(msg)
             messages.append({"role": "user", "content":
                 "No JSON found. Reply with ONLY the OTSL JSON object."})
     errs = validate_table(last) if last else ["no valid OTSL output in %d steps" % max_steps]
+    log.debug("loop: EXHAUSTED budget (%d steps), best-effort %s, errors: %s",
+              steps, grid_summary(last), "; ".join(errs[:5]))
     return {"ok": False, "table": last, "steps": steps, "errors": errs}
 
 
@@ -355,8 +425,11 @@ OTSL (arXiv:2305.03393) — drawn table, markdown, and JSON.</p>
 
 
 def handle_extraction(body, content_type, style, output_override=None):
+    log.debug("request: content_type=%s body=%d bytes style=%s", content_type,
+              len(body or b""), style)
     image_b64, model_override, source = load_image(body, content_type)
     if image_b64 is None:
+        log.warning("request rejected (400): %s", model_override)
         return JSONResponse(status_code=400, content={"ok": False, "error": model_override})
     if output_override:
         style = output_override
@@ -369,10 +442,14 @@ def handle_extraction(body, content_type, style, output_override=None):
         model = resolve_model(model_override)
         out = extract_table(image_b64, model)
     except Exception as exc:  # endpoint unreachable, bad key, etc.
+        log.error("chat endpoint failure (502): %s", exc)
         return JSONResponse(status_code=502, content={"ok": False, "error": str(exc)[:300]})
     table = out["table"] or {}
     elapsed_ms = int((time.monotonic() - started) * 1000)
     status = 200 if out["ok"] else 422
+    log.info("done: ok=%s %s steps=%d src=%s style=%s %dms%s", out["ok"],
+             grid_summary(table), out["steps"], source, style, elapsed_ms,
+             "" if out["ok"] else " errors=" + "; ".join(out["errors"][:3]))
     if style == "html":
         return HTMLResponse(render_page(image_b64, out, elapsed_ms), status_code=status)
     if style == "markdown":
@@ -552,9 +629,10 @@ def main():
     if not env("OTSL_BASE_URL"):
         sys.exit("OTSL_BASE_URL is required, e.g. https://llm.internal/v1")
     host, port = env("OTSL_HOST", "0.0.0.0"), int(env("OTSL_PORT", "8097"))
-    print("otsl-table-api listening on %s:%d -> %s" % (host, port, env("OTSL_BASE_URL")),
-          flush=True)
-    uvicorn.run(app, host=host, port=port)
+    print("otsl-table-api listening on %s:%d -> %s (log=%s)"
+          % (host, port, env("OTSL_BASE_URL"), log.level), flush=True)
+    uvicorn.run(app, host=host, port=port,
+               log_level="debug" if log.level <= logging.DEBUG else "info")
 
 
 if __name__ == "__main__":
