@@ -73,7 +73,7 @@ docker run -e OTSL_BASE_URL=https://llm.internal/v1 -p 8097:8097 otsl-table-api
 
 | endpoint | method | body |
 |---|---|---|
-| `/agentic-table-extraction` | POST | JSON `{"image": "<base64 or path>", "model": "<optional override>"}`, or raw bytes with `Content-Type: image/*` |
+| `/agentic-table-extraction` | POST | JSON `{"image": "<base64 or path>", "model": "<optional override>"}`, multipart form upload (`file` part), or raw bytes with `Content-Type: image/*` |
 | `/health` | GET | — |
 
 ```bash
@@ -90,6 +90,9 @@ curl -s localhost:8097/agentic-table-extraction \
 # raw bytes
 curl -s localhost:8097/agentic-table-extraction \
      -H 'Content-Type: image/jpeg' --data-binary @page_1_table_1.jpeg
+
+# multipart file upload
+curl -s localhost:8097/agentic-table-extraction -F "file=@page_1_table_1.jpeg"
 ```
 
 Response (`200`):

@@ -366,6 +366,11 @@ def health():
                                                "value": {"image": "/data/tables/page_1_table_1.jpeg"}},
                                        "base64": {"summary": "base64 image string",
                                                   "value": {"image": "<base64>"}}}},
+                      "multipart/form-data": {
+                          "schema": {"type": "object", "required": ["file"],
+                                     "properties": {
+                                         "file": {"type": "string", "format": "binary",
+                                                  "description": "table crop image file"}}}},
                       "image/jpeg": {"schema": {"type": "string", "format": "binary"}},
                       "image/png": {"schema": {"type": "string", "format": "binary"}},
                   }},
@@ -385,9 +390,18 @@ def health():
                   "502": {"description": "chat endpoint unreachable or rejected the request"},
               }})
 async def agentic_table_extraction(request: Request):
+    content_type = request.headers.get("content-type") or ""
+    if content_type.startswith("multipart/form-data"):
+        form = await request.form()
+        upload = form.get("file")
+        if upload is None:
+            return JSONResponse(status_code=400,
+                                content={"ok": False, "error": "no 'file' part in upload"})
+        body = await upload.read()
+        return await run_in_threadpool(handle_extraction, body,
+                                      upload.content_type or "image/jpeg")
     body = await request.body()
-    return await run_in_threadpool(handle_extraction, body,
-                                  request.headers.get("content-type"))
+    return await run_in_threadpool(handle_extraction, body, content_type)
 
 
 def _custom_openapi():
