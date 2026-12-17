@@ -1,0 +1,943 @@
+{
+ "image": "PQCdocumentsUPLOAD_page_18_table_1.jpeg",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "json": {
+  "cols": 7,
+  "rows": 29,
+  "cells": [
+   {
+    "token": "fcel",
+    "text": "Item"
+   },
+   {
+    "token": "fcel",
+    "text": "MaterialNo.\nDescription"
+   },
+   {
+    "token": "fcel",
+    "text": "OrderPrice"
+   },
+   {
+    "token": "fcel",
+    "text": "Quantity\nCurrency"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Unit"
+   },
+   {
+    "token": "fcel",
+    "text": "Net Value"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Excise duty"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "12.500"
+   },
+   {
+    "token": "fcel",
+    "text": "8"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "52,813.00"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Central Sales Tax"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "2.000"
+   },
+   {
+    "token": "fcel",
+    "text": "8"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "9,506.26"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Frt Post SaleTax 8"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "3.500"
+   },
+   {
+    "token": "fcel",
+    "text": "8"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "14,787.50"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Octroi incl Freight"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "5.500"
+   },
+   {
+    "token": "fcel",
+    "text": "8"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "27,478.37"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "VLV GATE FL 150# CS TR13CR 450NB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "VLV GATE FL 150# CS Tr13CR 450NB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Design-spec"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "API STD 600"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Design-spec-end-flanges"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ANSI B16.5 RF SERR"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Temperature-limit-deg-C"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "20 KG/CM2 AT 38 DEG.C"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Pressure-designation-ASME-C"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "150"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-wedge"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "SOLID"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-stem"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "RISING"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-bonnet"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "BOLTED"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-bore"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "FULL"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-back-seat"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "INTEGRAL"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-gasket-bonnet"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "SPWD SS316/CAF FILL"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-packing-stem"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "INCONEL BRAIDED GRAPHITE ASB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-body-bonnet"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A216 GRADE WCB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-stem"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A182 GRADE F 6A"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-wedge-body-seats"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A182 GRADE F 6A"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-wedge-body-seats"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A216 GRADE WCB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-bolt-s"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A193 GRADE B7"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-nut-s"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A194 GRADE 2H"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mandatory-add-reqmts"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "BPCL/R/AES-3309 REV.3"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Size-NB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "450MM"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "\"GEAR OPERATED, IBR CERTIFICATION\""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "LATEST REVISION AS ON 07.04.2012 :"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "AES 3309 REV 4"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Delivery Address :\n   BPCL MAHUL REFINERY\n   MAIN WAREHOUSE,\n   MAHUL, -400074\n   MUMBAI, MUMBAI, India - 400074"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   }
+  ]
+ },
+ "raw": null,
+ "ts": "2026-12-16T18:02:28",
+ "reviewed": true,
+ "fixes": "rebuilt 29x7 grid from image: extra narrow col at x856 holds percent marker, tax rows valued in qty/amount cols, bottom undivided block kept as one multi-line cell"
+}

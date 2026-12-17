@@ -1,0 +1,323 @@
+{
+ "image": "PQCdocumentsUPLOAD_page_44_table_1.jpeg",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "json": {
+  "cols": 6,
+  "rows": 11,
+  "cells": [
+   {
+    "token": "fcel",
+    "text": "Item"
+   },
+   {
+    "token": "fcel",
+    "text": "MaterialNo.\nDescription"
+   },
+   {
+    "token": "fcel",
+    "text": "Order\nPrice"
+   },
+   {
+    "token": "fcel",
+    "text": "Quantity\nCurrency"
+   },
+   {
+    "token": "fcel",
+    "text": "Unit"
+   },
+   {
+    "token": "fcel",
+    "text": "Net Value"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-trim"
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL"
+   },
+   {
+    "token": "fcel",
+    "text": "13 CHROME"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-stem"
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL"
+   },
+   {
+    "token": "fcel",
+    "text": "13 CHROME"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-wedge"
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL"
+   },
+   {
+    "token": "fcel",
+    "text": "13 CHROME"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-wedge"
+   },
+   {
+    "token": "fcel",
+    "text": "CARBON STEEL"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-body-seats"
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL"
+   },
+   {
+    "token": "fcel",
+    "text": "13 CHROME"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-body-seats"
+   },
+   {
+    "token": "fcel",
+    "text": "CARBON STEEL"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-gasket-spw-filler"
+   },
+   {
+    "token": "fcel",
+    "text": "CAF"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-back-seat-separate"
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL"
+   },
+   {
+    "token": "fcel",
+    "text": "13 CHROME"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": "INCONEL BRAIDED"
+   },
+   {
+    "token": "fcel",
+    "text": "GRAPHITE"
+   },
+   {
+    "token": "fcel",
+    "text": "ASB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-body-bonnet"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A216 GRADE WCB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   }
+  ]
+ },
+ "raw": null,
+ "ts": "2026-12-16T18:03:23",
+ "reviewed": true,
+ "fixes": "added missing nl separators; 6x11 grid; INCONEL BRAIDED|GRAPHITE|ASB split per column; no col-0 merge present (unchanged)"
+}

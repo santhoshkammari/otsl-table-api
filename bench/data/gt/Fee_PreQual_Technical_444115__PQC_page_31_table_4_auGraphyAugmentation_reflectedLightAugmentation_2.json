@@ -1,0 +1,323 @@
+{
+ "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_reflectedLightAugmentation_2.png",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "json": {
+  "cols": 6,
+  "rows": 11,
+  "cells": [
+   {
+    "token": "fcel",
+    "text": "SR. NO."
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "MATERIAL CODE."
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "00020"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "4802082064"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "00030"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "4802082264"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "CLIENT"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "IOCL MATHURA"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "P.O. NO."
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "RMRM140123/24404522"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "MICON VALVES"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "DRW BY"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "SHADAB"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "TITLE GENERAL"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "CHD BY"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "VM"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "C.S 2 PIECE, BALL"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "APP BY"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "MI"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "GEAR OPTD. CLAS"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ALL DIMENSIONS ARE IN MM UNLESS OTHER"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "NTS"
+   },
+   {
+    "token": "fcel",
+    "text": "SCALE"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "DRG. NO.\nMVI-516M2112F"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   }
+  ]
+ },
+ "raw": null,
+ "ts": "2026-12-16T18:00:38",
+ "reviewed": true,
+ "fixes": "left crop: rebuilt 6x11 grid, draft xcel in row1 removed; cells cut by crop edge carry last visible fragment"
+}

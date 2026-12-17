@@ -1,0 +1,967 @@
+{
+ "image": "PQCdocumentsUPLOAD_page_40_table_1.jpeg",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "json": {
+  "cols": 6,
+  "rows": 34,
+  "cells": [
+   {
+    "token": "fcel",
+    "text": "Item"
+   },
+   {
+    "token": "fcel",
+    "text": "MaterialNo.\nDescription"
+   },
+   {
+    "token": "fcel",
+    "text": "Order\nPrice"
+   },
+   {
+    "token": "fcel",
+    "text": "Quantity\nCurrency"
+   },
+   {
+    "token": "fcel",
+    "text": "Unit"
+   },
+   {
+    "token": "fcel",
+    "text": "Net Value"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Size-NB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "100"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "LATEST REVISION AS ON 07.04.2012 :"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "AES 3309 REV 4"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Delivery Address :\nM/s. BHARAT PETROLEUM CORPN. LTD\nMUMBAI REFINERY,\nMAHUL,,\nMUMBAI, Maharashtra, India - 400074"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Our Central Excise Details:\nExcise Range"
+   },
+   {
+    "token": "fcel",
+    "text": ": RANGE-I,C/O BPCL REFINERY,MAHUL,MUMBAI"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Excise Division"
+   },
+   {
+    "token": "fcel",
+    "text": ": CHEMBUR-1,110 LBS MARG,VIKHROLI (W) MUMBAI-83"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Excise Registration No"
+   },
+   {
+    "token": "fcel",
+    "text": ": AAACB2902MXM036"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Excise Control Code No"
+   },
+   {
+    "token": "fcel",
+    "text": ": AAACB2902MXM036"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Our PAN details"
+   },
+   {
+    "token": "fcel",
+    "text": ": AAACB2902M"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Sales Tax Regn. No.:\nVAT NO"
+   },
+   {
+    "token": "fcel",
+    "text": ": 27160318214V"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "CST NO"
+   },
+   {
+    "token": "fcel",
+    "text": ": 27160318214C"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Rel. ord. against contract 4600631589"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Item 00010"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "00240"
+   },
+   {
+    "token": "fcel",
+    "text": "77.21.65.526.5\nVLV GATE THD BB 800# CS TR13CR 25NB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "183"
+   },
+   {
+    "token": "fcel",
+    "text": "Piece"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Gross Price"
+   },
+   {
+    "token": "fcel",
+    "text": "785.00"
+   },
+   {
+    "token": "fcel",
+    "text": "INR"
+   },
+   {
+    "token": "fcel",
+    "text": "1 PC"
+   },
+   {
+    "token": "fcel",
+    "text": "143,655.00"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Excise duty"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "12.500 %"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "17,957.00"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Central Sales Tax"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "2.000 %"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "3,232.24"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Frt Post SaleTax %"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "3.500 %"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "5,027.93"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Octroi incl Freight"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "5.500 %"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "9,342.97"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "VLV GATE THD BB 800# CS TR13CR 25NB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "VLV GATE THD BB 800# CS TR13CR 25NB"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "\"Valve, Gate, Wedge type, Bolted bonnet, Threaded\""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Design-spec"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "API STD 602"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-wedge"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "SOLID"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-stem"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "RISING"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-back-seat"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "SEPARATE"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Pressure-designation-ASME-C"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "800"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "End-connection-s"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASME B1.20.1"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "End-connection-s"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "NPT"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-body"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "CARBON STEEL"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-trim"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL 13 CHROME"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-body-bonnet"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A105 NORMALISED"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-body"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A105 NORMALISED"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-bonnet"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A105 NORMALISED"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-bore"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "-- Full Bore"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   }
+  ]
+ },
+ "reviewed": true,
+ "fixes": "rebuilt from visible rules: 6 cols x 34 rows (draft wrongly had 7 cols); Size-NB and LATEST REVISION are two rows sharing band y71-145 (no internal rule), both labels at left margin col 0; excise/sales-tax labels col 0 with ': ' values col 1 (mirrors sibling pages p33/p35); item description and bottom-spec values are typewriter overflow from their x-start col; two repeated item-description lines (indented col 1, then left col 0) plus quoted spec header; last Type-of-bore row sits below final rule y=1381; VAT/CST 27160318214V/C; no vertical merges incl col 0; draft lacked nl",
+ "raw": null,
+ "ts": "2026-12-16T18:04:51"
+}

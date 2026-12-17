@@ -1,0 +1,447 @@
+{
+  "image": "Enquirycumoffer_page_47_table_2_colorJitter_0.jpeg",
+  "model": "Qwen4-35B-A3B",
+  "ok": true,
+  "json": {
+    "cols": 8,
+    "rows": 12,
+    "cells": [
+      {
+        "token": "fcel",
+        "text": "dsl monthly charge"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "monthly rentals"
+      },
+      {
+        "token": "fcel",
+        "text": "HSN"
+      },
+      {
+        "token": "fcel",
+        "text": "usage charges"
+      },
+      {
+        "token": "fcel",
+        "text": "other charges"
+      },
+      {
+        "token": "fcel",
+        "text": "discount"
+      },
+      {
+        "token": "fcel",
+        "text": "total"
+      },
+      {
+        "token": "fcel",
+        "text": "tax"
+      },
+      {
+        "token": "fcel",
+        "text": "total charges payable"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "1,099.00"
+      },
+      {
+        "token": "fcel",
+        "text": "9984"
+      },
+      {
+        "token": "fcel",
+        "text": "0.00"
+      },
+      {
+        "token": "fcel",
+        "text": "0.00"
+      },
+      {
+        "token": "fcel",
+        "text": "0.00"
+      },
+      {
+        "token": "fcel",
+        "text": "1,099.00"
+      },
+      {
+        "token": "fcel",
+        "text": "197.82"
+      },
+      {
+        "token": "fcel",
+        "text": "1,296.82"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "dsl monthly rentals-type"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "HSN"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "period"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "amount(₹)"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "from"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "to"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "scheme charges - dsl"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "9984"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "11-jun-2018"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "10-jul-2018"
+      },
+      {
+        "token": "fcel",
+        "text": "1099.00"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "rental (total ₹.)"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "1099.00"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "dsl taxes-type"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "HSN"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "taxable value"
+      },
+      {
+        "token": "fcel",
+        "text": "rate"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "amount(₹)"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "cgst"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "9984"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "1099.00"
+      },
+      {
+        "token": "fcel",
+        "text": "9%"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "98.91"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "sgst"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "9984"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "1099.00"
+      },
+      {
+        "token": "fcel",
+        "text": "9%"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "98.91"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "total"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "197.82"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "total current charges"
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "₹.1,296.82"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      }
+    ]
+  },
+  "raw": null,
+  "ts": "2026-12-16T18:00:20",
+  "reviewed": true,
+  "fixes": "rebuilt grid from image; draft lacked nl terminators and misused xcel; col-0 audit: no vertical merge in col 0, lone empty col-0 cell kept as ecel (genuinely empty, not covered)"
+}

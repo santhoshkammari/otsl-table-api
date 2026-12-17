@@ -1,0 +1,615 @@
+{
+ "image": "EnquirycumofferNCM1813048_page_6_table_1_autoContrast_0.jpeg",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "json": {
+  "cols": 5,
+  "rows": 25,
+  "cells": [
+   {
+    "token": "fcel",
+    "text": "DESIGN"
+   },
+   {
+    "token": "fcel",
+    "text": "1"
+   },
+   {
+    "token": "fcel",
+    "text": "Standard"
+   },
+   {
+    "token": "fcel",
+    "text": "API-609 Category B/ ASME B16.34"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "3"
+   },
+   {
+    "token": "fcel",
+    "text": "Valve Type"
+   },
+   {
+    "token": "fcel",
+    "text": "BUTTERFLY; WAFER TYPE; SOFT SEATED; BI-DIRECTIONAL; ZERO OFFSET; HIGH PERFORMANCE"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "4"
+   },
+   {
+    "token": "fcel",
+    "text": "Valve Rating"
+   },
+   {
+    "token": "fcel",
+    "text": "150#"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "5"
+   },
+   {
+    "token": "fcel",
+    "text": "Face to face dimensions"
+   },
+   {
+    "token": "fcel",
+    "text": "ASME B16.10"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "6"
+   },
+   {
+    "token": "fcel",
+    "text": "Flange standard"
+   },
+   {
+    "token": "fcel",
+    "text": "ASME B16.5, RF 150#"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "7"
+   },
+   {
+    "token": "fcel",
+    "text": "Fluid service"
+   },
+   {
+    "token": "fcel",
+    "text": "Water"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "CONSTRUCTION"
+   },
+   {
+    "token": "fcel",
+    "text": "MATERIAL"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "MOC"
+   },
+   {
+    "token": "fcel",
+    "text": "8"
+   },
+   {
+    "token": "fcel",
+    "text": "Body"
+   },
+   {
+    "token": "fcel",
+    "text": "Cast"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A216 Gr. WCB"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "9"
+   },
+   {
+    "token": "fcel",
+    "text": "Shaft"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "SS304"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "10"
+   },
+   {
+    "token": "fcel",
+    "text": "Disc"
+   },
+   {
+    "token": "fcel",
+    "text": "Cast"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A216 Gr. WCB"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "11"
+   },
+   {
+    "token": "fcel",
+    "text": "Body Seat"
+   },
+   {
+    "token": "fcel",
+    "text": "Replaceable"
+   },
+   {
+    "token": "fcel",
+    "text": "NITRILE"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "12"
+   },
+   {
+    "token": "fcel",
+    "text": "Body Screws/ Pin"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "SS316"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "13"
+   },
+   {
+    "token": "fcel",
+    "text": "Seal Ring"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "14"
+   },
+   {
+    "token": "fcel",
+    "text": "Stud / Nut"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "A193 Gr. B7/ A194 2H"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "15"
+   },
+   {
+    "token": "fcel",
+    "text": "Gland"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A216 Gr. WCB"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "NDT &\nOTHER"
+   },
+   {
+    "token": "fcel",
+    "text": "19"
+   },
+   {
+    "token": "fcel",
+    "text": "Radiography"
+   },
+   {
+    "token": "fcel",
+    "text": "AS PER VALVE TECHNICAL NOTE"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "20"
+   },
+   {
+    "token": "fcel",
+    "text": "Valve operation"
+   },
+   {
+    "token": "fcel",
+    "text": "AS PER VALVE TECHNICAL NOTE"
+   },
+   {
+    "token": "fcel",
+    "text": "Worm Gear Operated"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "21"
+   },
+   {
+    "token": "fcel",
+    "text": "Fire safe requirements"
+   },
+   {
+    "token": "fcel",
+    "text": "SHALL BE INHERENTLY FIRE SAFE\n(VENDOR TO CONFIRM)"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "22"
+   },
+   {
+    "token": "fcel",
+    "text": "Painting & coating"
+   },
+   {
+    "token": "fcel",
+    "text": "AS PER VALVE TECHNICAL NOTE"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "23"
+   },
+   {
+    "token": "fcel",
+    "text": "Design Pressure"
+   },
+   {
+    "token": "fcel",
+    "text": "12 kg/cm2"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "24"
+   },
+   {
+    "token": "fcel",
+    "text": "Design Temp."
+   },
+   {
+    "token": "fcel",
+    "text": "85° C"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "25"
+   },
+   {
+    "token": "fcel",
+    "text": "Testing standard"
+   },
+   {
+    "token": "fcel",
+    "text": "BS-6755 PART-I / API 598"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "26"
+   },
+   {
+    "token": "fcel",
+    "text": "Spcial service condition"
+   },
+   {
+    "token": "fcel",
+    "text": "AIR"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "27"
+   },
+   {
+    "token": "fcel",
+    "text": "Test pressure Hyd."
+   },
+   {
+    "token": "fcel",
+    "text": "Body: 24 kg/cm2"
+   },
+   {
+    "token": "fcel",
+    "text": "Seat: 12.0 kg/cm2"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "28"
+   },
+   {
+    "token": "fcel",
+    "text": "Test pressure with Air"
+   },
+   {
+    "token": "fcel",
+    "text": "4.0kg/cm2"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   }
+  ]
+ },
+ "reviewed": true,
+ "fixes": "col-0 vertical merges (DESIGN/MOC/NDT spans, no h-rule between covered rows) re-encoded as fcel at merge start + ucel empty on covered rows per R5; grid/text untouched",
+ "raw": null,
+ "ts": "2026-12-16T17:59:57"
+}

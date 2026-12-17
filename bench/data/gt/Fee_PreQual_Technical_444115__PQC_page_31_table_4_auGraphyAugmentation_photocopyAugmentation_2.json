@@ -1,0 +1,495 @@
+{
+  "image": "Fee_PreQual_Technical_444115__PQC_page_31_table_4_auGraphyAugmentation_photocopyAugmentation_2.png",
+  "model": "Qwen4-35B-A3B",
+  "ok": true,
+  "json": {
+    "cols": 9,
+    "rows": 12,
+    "cells": [
+      {
+        "token": "fcel",
+        "text": "SR. NO."
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "MATERIL CODE."
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "SIZE"
+      },
+      {
+        "token": "fcel",
+        "text": "QTY."
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "REMARK"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "00020"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "4802082064"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "6\""
+      },
+      {
+        "token": "fcel",
+        "text": "18"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "- - -"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "00030"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "4802082264"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "8\""
+      },
+      {
+        "token": "fcel",
+        "text": "10"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "- - -"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "CLIENT"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "IOCL MATHURA"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "P.O. NO."
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "RMRM140123/24404522 DATED: 26-03-15"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "MICON VALVES (INDIA) PVT. LTD."
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "DRW BY"
+      },
+      {
+        "token": "fcel",
+        "text": "SHADAB"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "TITLE GENERAL ASSLY. DRG."
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "REV."
+      },
+      {
+        "token": "fcel",
+        "text": "DATE"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "CHD BY"
+      },
+      {
+        "token": "fcel",
+        "text": "VM"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "C.S 2 PIECE, BALL VALVE, FULL BORE"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "0"
+      },
+      {
+        "token": "fcel",
+        "text": "18/04/15"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "APP BY"
+      },
+      {
+        "token": "fcel",
+        "text": "MI"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "GEAR OPTD. CLASS-150, FLANGE END"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "1"
+      },
+      {
+        "token": "fcel",
+        "text": "24/05/15"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "ALL DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED."
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "NTS"
+      },
+      {
+        "token": "fcel",
+        "text": "SCALE"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "DRG. NO.\nMVI-516M2112F-1033-02"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "SHEET"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "ucel",
+        "text": ""
+      },
+      {
+        "token": "ucel",
+        "text": ""
+      },
+      {
+        "token": "xcel",
+        "text": ""
+      },
+      {
+        "token": "ucel",
+        "text": ""
+      },
+      {
+        "token": "xcel",
+        "text": ""
+      },
+      {
+        "token": "xcel",
+        "text": ""
+      },
+      {
+        "token": "xcel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "2 OF 4"
+      },
+      {
+        "token": "lcel",
+        "text": ""
+      },
+      {
+        "token": "nl",
+        "text": ""
+      }
+    ]
+  },
+  "raw": null,
+  "ts": "2026-12-16T18:00:36",
+  "reviewed": true,
+  "fixes": "rebuilt 9x12 title-block grid from visible rules (fcel+lcel/ucel/xcel spans); col-0 audit: NTS cell merges across last two grid rows -> ucel in last row, rest fcel; no lcel/xcel in col 0"
+}

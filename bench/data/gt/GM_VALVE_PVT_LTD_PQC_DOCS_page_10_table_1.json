@@ -1,0 +1,995 @@
+{
+ "image": "GM_VALVE_PVT_LTD_PQC_DOCS_page_10_table_1.jpeg",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "json": {
+  "cols": 6,
+  "rows": 35,
+  "cells": [
+   {
+    "token": "fcel",
+    "text": "Item"
+   },
+   {
+    "token": "fcel",
+    "text": "MaterialNo."
+   },
+   {
+    "token": "fcel",
+    "text": "OrderQuantity"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Unit"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Description"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Price"
+   },
+   {
+    "token": "fcel",
+    "text": "Currency"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Net Value"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "VLV GATE SW IBR 800# CS TR13CR 25NB"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Design-spec"
+   },
+   {
+    "token": "fcel",
+    "text": "API STD 602"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Service"
+   },
+   {
+    "token": "fcel",
+    "text": "IBR"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Temperature-range"
+   },
+   {
+    "token": "fcel",
+    "text": "136.2 KG/CM2G AT 28DEG.C"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Temperature-range"
+   },
+   {
+    "token": "fcel",
+    "text": "92.7 KG/CM2G AT 400DEG.C"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Pressure-designation-ASME-C"
+   },
+   {
+    "token": "fcel",
+    "text": "800"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-wedge"
+   },
+   {
+    "token": "fcel",
+    "text": "SOLID"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-bonnet"
+   },
+   {
+    "token": "fcel",
+    "text": "BOLTED"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-bore"
+   },
+   {
+    "token": "fcel",
+    "text": "FULL"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-stem"
+   },
+   {
+    "token": "fcel",
+    "text": "RISING"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-back-seat"
+   },
+   {
+    "token": "fcel",
+    "text": "SEPARATE"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-gasket-bonnet"
+   },
+   {
+    "token": "fcel",
+    "text": "SPIRAL WOUND"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-body-bonnet"
+   },
+   {
+    "token": "fcel",
+    "text": "CARBON STEEL"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-trim"
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL 13 CHROME"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-stem"
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL 13 CHROME"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-body-seats"
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL 13 CHROME"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-wedge"
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL 13 CHROME"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-gasket-spw-filler"
+   },
+   {
+    "token": "fcel",
+    "text": "CAF"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-packing-stem"
+   },
+   {
+    "token": "fcel",
+    "text": "GRAFoil W/CORROSION INHIBITOR"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-body-bonnet"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A105 NORMALISED"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-stem"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A182 GRADE F 6A"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-stem"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A479 GRADE 410"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-wedge"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A182 GRADE F 6A"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-body-seat-s"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A182 GRADE F 6A"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-wedge-body-seats"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A182 GRADE F 6A"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-gasket-spw-windings"
+   },
+   {
+    "token": "fcel",
+    "text": "AISI 304"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-gland-eyebolt-s"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A193 GRADE B7"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-bolt-s-nut-s"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A193 GRADE B7"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-bolt-s-nut-s"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A194 GRADE 2H"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mandatory-add-reqrmts"
+   },
+   {
+    "token": "fcel",
+    "text": "BPCL/R/AES-3308 REV.3"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Size-NB"
+   },
+   {
+    "token": "fcel",
+    "text": "25"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "LATEST REVISION AS ON 07.04.2012 : AES 3308 REV 4"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Total net item val. excl. tax"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "1,535,250.00 INR"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   }
+  ]
+ },
+ "raw": null,
+ "ts": "2026-12-16T18:00:54",
+ "reviewed": true,
+ "fixes": "borderless SAP list: 6-col header model (OrderQuantity= fcel+lcel over Price/Currency, Description spans row2), body label+value fcel with lcel right extension; 35x6"
+}

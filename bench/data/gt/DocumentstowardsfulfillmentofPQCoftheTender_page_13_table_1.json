@@ -1,0 +1,23 @@
+{
+ "image": "DocumentstowardsfulfillmentofPQCoftheTender_page_13_table_1.jpeg",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "json": {
+  "cols": 3,
+  "rows": 2,
+  "cells": [
+   {"token": "fcel", "text": "SPECIFICATIONS / STD / DRG. No."},
+   {"token": "fcel", "text": "SCOPE OF INSPECTION"},
+   {"token": "fcel", "text": "OBSERVATION"},
+   {"token": "nl", "text": ""},
+   {"token": "fcel", "text": "PO No. & Date :\nPRMM164107/25034156 Dated- 08-03-2017.\nVendor Work Order No. IOC-026\nQAP / ITP No :\nQAP No.: IOC 026-QAP-Rev.0-QAP\nDtd. 17.03.2017\n(IOCL Approved QAP)\nApproved Drawing No. :\n1) IOC 026-0 Rev.00\n2) 6227-78-05-42-1106 REV 00\nReference standard / code / specification &\nEdition / Version / Year:\nAs per Manufacturers Drawings & approved by\nIOCL.\nSampling Standard & Edition / Version / Year :\nAs per Manufacturers approved QAP & Drawings."},
+   {"token": "fcel", "text": "Chemical Composition review\nIdentification review\nVisual Inspection after shot blasting\nWitness\nTensile test witnessed\nDimensions 10% witnessed\nLP test witnessed\nPMI Test of Each casting Witness 100%\nRadiography Review\nReviewed test certificates and\ndocuments"},
+   {"token": "fcel", "text": "Satisfactory"},
+   {"token": "nl", "text": ""}
+  ]
+ },
+ "reviewed": true,
+ "fixes": "added missing nl row terminators; all cell texts verified against image (faded scan; PO number spacing uncertain, kept draft reading)",
+ "raw": null,
+ "ts": "2026-12-16T17:57:49"
+}

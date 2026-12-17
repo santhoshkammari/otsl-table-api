@@ -1,0 +1,127 @@
+{
+ "image": "EnquirycumofferNCM1813053_SIGNED_page_13_table_1.jpeg",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "json": {
+  "cols": 3,
+  "rows": 7,
+  "cells": [
+   {
+    "token": "fcel",
+    "text": "Rating"
+   },
+   {
+    "token": "fcel",
+    "text": "Size"
+   },
+   {
+    "token": "fcel",
+    "text": "Type"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "150 #"
+   },
+   {
+    "token": "fcel",
+    "text": "8” & below"
+   },
+   {
+    "token": "fcel",
+    "text": "Floating ball"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "10” & above"
+   },
+   {
+    "token": "fcel",
+    "text": "Trunion mounted"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "300 #"
+   },
+   {
+    "token": "fcel",
+    "text": "4” & below"
+   },
+   {
+    "token": "fcel",
+    "text": "Floating ball"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "6” and above"
+   },
+   {
+    "token": "fcel",
+    "text": "Trunion mounted"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "600 # and above"
+   },
+   {
+    "token": "fcel",
+    "text": "1.5” & below"
+   },
+   {
+    "token": "fcel",
+    "text": "Floating ball"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "2” & above"
+   },
+   {
+    "token": "fcel",
+    "text": "Trunion mounted"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   }
+  ]
+ },
+ "reviewed": true,
+ "fixes": "col-0 vertical merges (150#/300#/600# 2-row spans, no h-rule between covered rows) re-encoded as fcel at merge start + ucel empty on covered rows per R5; grid/text untouched",
+ "raw": null,
+ "ts": "2026-12-16T17:59:14"
+}

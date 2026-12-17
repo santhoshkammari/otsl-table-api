@@ -1,0 +1,75 @@
+{
+  "image": "Enquirycumoffertech_page_3_table_2.jpeg",
+  "model": "Qwen4-35B-A3B",
+  "ok": true,
+  "json": {
+    "cols": 4,
+    "rows": 3,
+    "cells": [
+      {
+        "token": "fcel",
+        "text": "Sr.\nNo."
+      },
+      {
+        "token": "fcel",
+        "text": "Description"
+      },
+      {
+        "token": "fcel",
+        "text": "Qty."
+      },
+      {
+        "token": "fcel",
+        "text": "Rate"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "ecel",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "Number"
+      },
+      {
+        "token": "fcel",
+        "text": "INR."
+      },
+      {
+        "token": "nl",
+        "text": ""
+      },
+      {
+        "token": "fcel",
+        "text": "1"
+      },
+      {
+        "token": "fcel",
+        "text": "Filter Bag"
+      },
+      {
+        "token": "fcel",
+        "text": "212"
+      },
+      {
+        "token": "fcel",
+        "text": "2900"
+      },
+      {
+        "token": "nl",
+        "text": ""
+      }
+    ]
+  },
+  "raw": null,
+  "ts": "2026-12-16T18:00:18",
+  "reviewed": true,
+  "fixes": "rebuilt grid from image; draft lacked nl terminators and misused xcel; col-0 audit: no vertical merge in col 0, lone empty col-0 cell kept as ecel (genuinely empty, not covered)"
+}

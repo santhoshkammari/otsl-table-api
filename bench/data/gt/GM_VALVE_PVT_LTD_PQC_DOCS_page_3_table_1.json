@@ -1,0 +1,575 @@
+{
+ "image": "GM_VALVE_PVT_LTD_PQC_DOCS_page_3_table_1.jpeg",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "json": {
+  "cols": 6,
+  "rows": 20,
+  "cells": [
+   {
+    "token": "fcel",
+    "text": "Item"
+   },
+   {
+    "token": "fcel",
+    "text": "MaterialNo."
+   },
+   {
+    "token": "fcel",
+    "text": "OrderQuantity"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Unit"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Description"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Price"
+   },
+   {
+    "token": "fcel",
+    "text": "Currency"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Net Value"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "End-connection-s"
+   },
+   {
+    "token": "fcel",
+    "text": "ANSI B2.1"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "End-connection-s"
+   },
+   {
+    "token": "fcel",
+    "text": "NPT"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Pressure-designation-ASME-C"
+   },
+   {
+    "token": "fcel",
+    "text": "800"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Fugitive-emission-tightness-cl"
+   },
+   {
+    "token": "fcel",
+    "text": "--"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Fugitive-emission-endurance-cl"
+   },
+   {
+    "token": "fcel",
+    "text": "--"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Fugitive-emission-temp-class"
+   },
+   {
+    "token": "fcel",
+    "text": "--"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-body"
+   },
+   {
+    "token": "fcel",
+    "text": "CARBON STEEL"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-trim"
+   },
+   {
+    "token": "fcel",
+    "text": "ALLOY STEEL 13CHROMIUM"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-body-cover"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A105 NORMALISED"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-piston"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A182 GRADE F 6A"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-body-seat-s"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A182 GRADE F 6A"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Type-of-gasket-cover"
+   },
+   {
+    "token": "fcel",
+    "text": "SPIRAL WOUND/ JACKETED"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-gasket-spw-windings"
+   },
+   {
+    "token": "fcel",
+    "text": "AISI 304"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-gasket-spw-filler"
+   },
+   {
+    "token": "fcel",
+    "text": "CAF"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-bolt-s-nut-s"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A193 GRADE B7"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Mat-spec-bolt-s-nut-s"
+   },
+   {
+    "token": "fcel",
+    "text": "ASTM A194 GRADE 2H"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Add-reqrmts"
+   },
+   {
+    "token": "fcel",
+    "text": "BPCL/R/AES-3372 REV.3"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Size-NB"
+   },
+   {
+    "token": "fcel",
+    "text": "25"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   }
+  ]
+ },
+ "raw": null,
+ "ts": "2026-12-16T18:00:54",
+ "reviewed": true,
+ "fixes": "6x20 SAP continuation; draft xcel/ucel misuse fixed; body label+value with lcel right extension"
+}

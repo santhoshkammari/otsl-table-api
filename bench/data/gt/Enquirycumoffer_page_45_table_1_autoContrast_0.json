@@ -1,0 +1,631 @@
+{
+ "image": "Enquirycumoffer_page_45_table_1_autoContrast_0.jpeg",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "json": {
+  "cols": 10,
+  "rows": 14,
+  "cells": [
+   {
+    "token": "fcel",
+    "text": "telephone number"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "04224950855"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "your bill plan airtel-ul-zoom 1099 500gb (40mbps/1024kbps) combo plan"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "voice call rates"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "airtel fixed line"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "other fixed line"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "airtel mobile"
+   },
+   {
+    "token": "fcel",
+    "text": "other mobile"
+   },
+   {
+    "token": "fcel",
+    "text": "airtel cug"
+   },
+   {
+    "token": "fcel",
+    "text": "wll"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "outgoing - local (₹ /sec)"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "0.6/60"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "0.6/60"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "0.6/60"
+   },
+   {
+    "token": "fcel",
+    "text": "0.6/60"
+   },
+   {
+    "token": "fcel",
+    "text": "0.6/60"
+   },
+   {
+    "token": "fcel",
+    "text": "0.6/60"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "outgoing - std (intra circle) (₹ /sec)"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "0.75/60"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "0.75/60"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "0.75/60"
+   },
+   {
+    "token": "fcel",
+    "text": "0.75/60"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "outgoing - std (outside circle) (₹ /sec)"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "0.75/60"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "0.75/60"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "0.75/60"
+   },
+   {
+    "token": "fcel",
+    "text": "0.75/60"
+   },
+   {
+    "token": "fcel",
+    "text": "0.75/60"
+   },
+   {
+    "token": "fcel",
+    "text": "0.75/60"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "outgoing - isd (₹ /sec)"
+   },
+   {
+    "token": "fcel",
+    "text": "for country specific tariff,visit www.airtel.in"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "outgoing usage charges"
+   },
+   {
+    "token": "fcel",
+    "text": "HSN"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "usage"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "units"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "amount(₹)"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "local call"
+   },
+   {
+    "token": "fcel",
+    "text": "9984"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "3"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "minute"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "1.80"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "intra-circle"
+   },
+   {
+    "token": "fcel",
+    "text": "9984"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "8"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "pulse"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "6.00"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "total call & vas charges (a)"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "7.80"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "benefits-type"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "amount(₹)"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "100% discount on local/intra/inter calls"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "-7.80"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "total benefits(b)"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "-7.80"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   }
+  ]
+ },
+ "reviewed": true,
+ "fixes": "autoContrast copy of page-45 invoice; same 10x14 grid/text; draft 7-col ecel-with-text/no-nl rebuilt from text column clusters, nl added",
+ "raw": null,
+ "ts": "2026-12-16T18:00:16"
+}

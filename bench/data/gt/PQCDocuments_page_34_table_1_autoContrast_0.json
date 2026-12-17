@@ -1,0 +1,655 @@
+{
+ "image": "PQCDocuments_page_34_table_1_autoContrast_0.jpeg",
+ "model": "Qwen4-35B-A3B",
+ "ok": true,
+ "ts": "2026-12-16T18:01:52",
+ "json": {
+  "cols": 9,
+  "rows": 16,
+  "cells": [
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "1"
+   },
+   {
+    "token": "fcel",
+    "text": "Gross total income"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "1"
+   },
+   {
+    "token": "fcel",
+    "text": "13822283"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "2"
+   },
+   {
+    "token": "fcel",
+    "text": "Deductions under Chapter-VI-A"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "2"
+   },
+   {
+    "token": "fcel",
+    "text": "0"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "3"
+   },
+   {
+    "token": "fcel",
+    "text": "Total Income"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "3"
+   },
+   {
+    "token": "fcel",
+    "text": "13822280"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "COMPUTATION OF INCOME AND TAX THEREON"
+   },
+   {
+    "token": "fcel",
+    "text": "3a"
+   },
+   {
+    "token": "fcel",
+    "text": "Current Year loss, if any"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "3a"
+   },
+   {
+    "token": "fcel",
+    "text": "0"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "4"
+   },
+   {
+    "token": "fcel",
+    "text": "Net tax payable"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "4"
+   },
+   {
+    "token": "fcel",
+    "text": "4570061"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "5"
+   },
+   {
+    "token": "fcel",
+    "text": "Interest payable"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "5"
+   },
+   {
+    "token": "fcel",
+    "text": "10467"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "6"
+   },
+   {
+    "token": "fcel",
+    "text": "Total tax and interest payable"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "6"
+   },
+   {
+    "token": "fcel",
+    "text": "4580528"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "7"
+   },
+   {
+    "token": "fcel",
+    "text": "Taxes Paid"
+   },
+   {
+    "token": "fcel",
+    "text": "a"
+   },
+   {
+    "token": "fcel",
+    "text": "Advance Tax"
+   },
+   {
+    "token": "fcel",
+    "text": "7a"
+   },
+   {
+    "token": "fcel",
+    "text": "4700000"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "b"
+   },
+   {
+    "token": "fcel",
+    "text": "TDS"
+   },
+   {
+    "token": "fcel",
+    "text": "7b"
+   },
+   {
+    "token": "fcel",
+    "text": "104837"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "c"
+   },
+   {
+    "token": "fcel",
+    "text": "TCS"
+   },
+   {
+    "token": "fcel",
+    "text": "7c"
+   },
+   {
+    "token": "fcel",
+    "text": "0"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "d"
+   },
+   {
+    "token": "fcel",
+    "text": "Self Assessment Tax"
+   },
+   {
+    "token": "fcel",
+    "text": "7d"
+   },
+   {
+    "token": "fcel",
+    "text": "0"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "e"
+   },
+   {
+    "token": "fcel",
+    "text": "Total Taxes Paid (7a+7b+7c +7d)"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "7e"
+   },
+   {
+    "token": "fcel",
+    "text": "4804837"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "8"
+   },
+   {
+    "token": "fcel",
+    "text": "Tax Payable (6-7e)"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "8"
+   },
+   {
+    "token": "fcel",
+    "text": "0"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "9"
+   },
+   {
+    "token": "fcel",
+    "text": "Refund (7e-6)"
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "lcel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "9"
+   },
+   {
+    "token": "fcel",
+    "text": "224309"
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "10"
+   },
+   {
+    "token": "fcel",
+    "text": "Exempt Income"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Agriculture"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "10"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "fcel",
+    "text": "Others"
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ecel",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "ucel",
+    "text": ""
+   },
+   {
+    "token": "nl",
+    "text": ""
+   }
+  ]
+ },
+ "reviewed": true,
+ "fixes": "corrected col0 per rev R5: rotated side header now col0 vertical merge (fcel text at 3a row, ucel for rows it covers); num-col 7/10 vertical merges use ucel at covered positions; rest of row-major OTSL (nl per row, Taxes Paid/Exempt Income vmerges, wide-desc hmerges) unchanged, text verified",
+ "raw": null
+}
