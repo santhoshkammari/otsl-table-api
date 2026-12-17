@@ -73,8 +73,16 @@ docker run -e OTSL_BASE_URL=https://llm.internal/v1 -p 8097:8097 otsl-table-api
 
 | endpoint | method | body |
 |---|---|---|
-| `/agentic-table-extraction` | POST | JSON `{"image": "<base64 or path>", "model": "<optional override>"}`, multipart form upload (`file` part), or raw bytes with `Content-Type: image/*` |
+| `/agentic-table-extraction` | POST | JSON `{"image": "<base64 or path>", "model": ..., "output": ...}`, multipart upload (`file` + optional `output` part), or raw bytes with `Content-Type: image/*` |
+| `/` | GET | browser upload form → rendered result page |
 | `/health` | GET | — |
+
+### Output styles
+
+`output` = `json` (default) | `markdown` (adds `table_markdown`) | `html` (rendered page:
+original image + drawn table with merges + markdown + JSON) | `all` (json + both renderings).
+Set per request (body field, `?output=`, or multipart part) or globally with `OTSL_OUTPUT`.
+Browsers sending `Accept: text/html` without an explicit style get the rendered page.
 
 ```bash
 # path
@@ -118,6 +126,7 @@ Response (`200`):
 | `OTSL_MAX_TOKENS` | 16384 | per-call completion cap |
 | `OTSL_TEMPERATURE` | 0 | sampling temperature |
 | `OTSL_THINKING` | 0 | `1` requests reasoning tokens when the server supports them |
+| `OTSL_OUTPUT` | json | default output style: json / markdown / html / all |
 | `OTSL_HOST` / `OTSL_PORT` | `0.0.0.0` / `8097` | listen address |
 
 Per-request model override: add `"model": "<id>"` to the JSON body.
@@ -178,8 +187,9 @@ complex merged/faint-rule tables often stay at `422` with a best-effort draft.
 ```
 server.py          HTTP layer (FastAPI) + agent loop
 otsl_rules.py      OTSL syntax validation (pure function)
-requirements.txt   fastapi + uvicorn
-tests/             validator unit tests (python3 -m unittest discover -s tests)
+otsl_render.py     OTSL → HTML (colspan/rowspan) + markdown renderers
+requirements.txt   fastapi + uvicorn + python-multipart
+tests/             validator + renderer unit tests
 bench/             benchmark harness + result reports (bench/results/) + sample data
 docs/              architecture + agent-loop diagrams (svg render, drawio source)
 Dockerfile         minimal image

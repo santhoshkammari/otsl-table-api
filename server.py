@@ -20,7 +20,11 @@ Environment configuration (nothing is hardcoded; all of it is input-time changea
   OTSL_THINKING   optional  "1" asks the server for reasoning tokens, default "0"
   OTSL_HOST       optional  listen address, default 0.0.0.0
   OTSL_PORT       optional  listen port, default 8097
-A request may also override the model per call with {"model": "<id>"}.
+  OTSL_OUTPUT     optional  default output style: json (default), markdown,
+                    html (rendered page: image + drawn table), or all
+A request may also override the model per call with {"model": "<id>"} and the
+output style with {"output": "..."}, ?output=..., or a multipart "output" part.
+Browsers sending Accept: text/html get the rendered page automatically.
 
 Dependencies: fastapi, uvicorn (pip install -r requirements.txt).
 """
@@ -35,12 +39,13 @@ import urllib.request
 
 import uvicorn
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.openapi.utils import get_openapi
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 from typing import List, Optional
 
+import otsl_render
 from otsl_rules import check as validate_table
 
 SYSTEM = """You are a table-structure recognition agent. Output OTSL (arXiv:2305.03393):
@@ -291,10 +296,71 @@ def load_image(body, content_type):
         return None, "not a base64 string nor an existing path", None
 
 
-def handle_extraction(body, content_type):
+STYLES = ("json", "markdown", "html", "all")
+
+
+def render_page(image_b64, out, elapsed_ms):
+    """Self-contained HTML result page: original image + drawn table + markdown + JSON."""
+    import html as _h
+    table = out["table"] or {}
+    parts = ['<!DOCTYPE html><html><head><meta charset="utf-8">',
+             '<meta name="viewport" content="width=device-width, initial-scale=1">',
+             '<title>otsl-table-api — result</title></head>',
+             '<body style="font:14px sans-serif;margin:24px;color:#24292f">',
+             '<p><a href="/">&larr; new extraction</a> &middot; <a href="/docs">API docs</a>',
+             '</p>']
+    if out["ok"]:
+        parts.append('<p style="color:#1a7f37"><b>ok</b> &middot; %s x %s grid &middot; '
+                     '%d steps &middot; %d ms</p>'
+                     % (table.get("cols"), table.get("rows"), out["steps"], elapsed_ms))
+    else:
+        parts.append('<p style="color:#cf222e"><b>not converged (422)</b> &middot; '
+                     'best-effort draft below &middot; errors: %s</p>'
+                     % _h.escape("; ".join(out["errors"][:5])))
+    if image_b64:
+        parts.append('<h3>Original image</h3><img style="max-width:100%%" '
+                     'src="data:image/jpeg;base64,%s">' % image_b64)
+    if table.get("cells"):
+        parts.append('<h3>Extracted table (drawn)</h3>%s' % otsl_render.render_html(table))
+        parts.append('<h3>Markdown</h3><pre style="background:#f6f8fa;padding:8px;'
+                     'overflow:auto">%s</pre>' % _h.escape(otsl_render.render_markdown(table)))
+        parts.append('<details><summary>OTSL JSON</summary><pre style="background:#f6f8fa;'
+                     'padding:8px;overflow:auto">%s</pre></details>'
+                     % _h.escape(json.dumps(table, ensure_ascii=False, indent=1)))
+    parts.append('</body></html>')
+    return "".join(parts)
+
+
+LANDING_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>otsl-table-api</title></head>
+<body style="font:14px sans-serif;margin:24px;color:#24292f;max-width:720px">
+<h2>otsl-table-api</h2>
+<p>Upload a table crop; get its structure back as OTSL (arXiv:2305.03393) —
+drawn table, markdown, and JSON.</p>
+<form action="/agentic-table-extraction" method="post" enctype="multipart/form-data">
+  <p><input type="file" name="file" accept="image/*" required></p>
+  <p>Output: <select name="output">
+     <option value="html" selected>html (drawn table)</option>
+     <option value="markdown">markdown</option>
+     <option value="json">json</option>
+     <option value="all">all</option></select></p>
+  <p><button type="submit">Extract</button></p>
+</form>
+<p><a href="/docs">Swagger UI</a> &middot; <a href="/health">health</a></p>
+</body></html>"""
+
+
+def handle_extraction(body, content_type, style, output_override=None):
     image_b64, model_override, source = load_image(body, content_type)
     if image_b64 is None:
         return JSONResponse(status_code=400, content={"ok": False, "error": model_override})
+    if output_override:
+        style = output_override
+    if style not in STYLES:
+        return JSONResponse(status_code=400,
+                           content={"ok": False, "error": "output must be one of " +
+                                      ", ".join(STYLES)})
     started = time.monotonic()
     try:
         model = resolve_model(model_override)
@@ -302,12 +368,21 @@ def handle_extraction(body, content_type):
     except Exception as exc:  # endpoint unreachable, bad key, etc.
         return JSONResponse(status_code=502, content={"ok": False, "error": str(exc)[:300]})
     table = out["table"] or {}
-    return JSONResponse(status_code=200 if out["ok"] else 422, content={
-        "ok": out["ok"], "cols": table.get("cols"), "rows": table.get("rows"),
-        "cells": table.get("cells"),
-        "meta": {"model": model, "steps": out["steps"], "image_src": source,
-                 "elapsed_ms": int((time.monotonic() - started) * 1000),
-                 "errors": out["errors"][:5]}})
+    elapsed_ms = int((time.monotonic() - started) * 1000)
+    if style == "html":
+        return HTMLResponse(render_page(image_b64, out, elapsed_ms),
+                           status_code=200 if out["ok"] else 422)
+    content = {"ok": out["ok"], "cols": table.get("cols"), "rows": table.get("rows"),
+               "cells": table.get("cells"),
+               "meta": {"model": model, "steps": out["steps"], "image_src": source,
+                        "elapsed_ms": elapsed_ms,
+                        "errors": out["errors"][:5]}}
+    if table.get("cells"):
+        if style in ("markdown", "all"):
+            content["table_markdown"] = otsl_render.render_markdown(table)
+        if style == "all":
+            content["table_html"] = otsl_render.render_html(table)
+    return JSONResponse(status_code=200 if out["ok"] else 422, content=content)
 
 
 app = FastAPI(title="otsl-table-api", version="1.1.0",
@@ -326,6 +401,9 @@ class ExtractionRequest(BaseModel):
         None,
         description="per-request model id override; defaults to OTSL_MODEL_ID or "
                     "auto-detection from {base}/models")
+    output: Optional[str] = Field(
+        None, description="output style: json | markdown | html | all",
+        examples=["markdown"])
 
 
 class Cell(BaseModel):
@@ -346,6 +424,10 @@ class ExtractionResponse(BaseModel):
     cols: Optional[int]
     rows: Optional[int]
     cells: Optional[List[Cell]]
+    table_markdown: Optional[str] = Field(
+        None, description="markdown pipe table (present when output is markdown or all)")
+    table_html: Optional[str] = Field(
+        None, description="HTML table with colspan/rowspan merges (output=all)")
     meta: ResponseMeta
 
 
@@ -355,8 +437,18 @@ def health():
             "model": env("OTSL_MODEL_ID") or "auto-detect"}
 
 
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def landing():
+    return HTMLResponse(LANDING_HTML)
+
+
 @app.post("/agentic-table-extraction",
           openapi_extra={
+              "parameters": [{"name": "output", "in": "query", "required": False,
+                              "schema": {"type": "string",
+                                         "enum": ["json", "markdown", "html", "all"]},
+                              "description": "output style (overrides body field and "
+                                             "OTSL_OUTPUT default)"}],
               "requestBody": {
                   "required": True,
                   "content": {
@@ -370,7 +462,10 @@ def health():
                           "schema": {"type": "object", "required": ["file"],
                                      "properties": {
                                          "file": {"type": "string", "format": "binary",
-                                                  "description": "table crop image file"}}}},
+                                                  "description": "table crop image file"},
+                                         "output": {"type": "string",
+                                                    "enum": ["json", "markdown", "html", "all"],
+                                                    "description": "output style"}}}},
                       "image/jpeg": {"schema": {"type": "string", "format": "binary"}},
                       "image/png": {"schema": {"type": "string", "format": "binary"}},
                   }},
@@ -391,17 +486,31 @@ def health():
               }})
 async def agentic_table_extraction(request: Request):
     content_type = request.headers.get("content-type") or ""
+    accept = request.headers.get("accept") or ""
+    explicit = bool(request.query_params.get("output"))
+    style = request.query_params.get("output") or env("OTSL_OUTPUT", "json")
     if content_type.startswith("multipart/form-data"):
         form = await request.form()
         upload = form.get("file")
         if upload is None:
             return JSONResponse(status_code=400,
                                 content={"ok": False, "error": "no 'file' part in upload"})
+        if form.get("output"):
+            style, explicit = form.get("output"), True
         body = await upload.read()
-        return await run_in_threadpool(handle_extraction, body,
-                                      upload.content_type or "image/jpeg")
-    body = await request.body()
-    return await run_in_threadpool(handle_extraction, body, content_type)
+        content_type = upload.content_type or "image/jpeg"
+    else:
+        body = await request.body()
+        if not explicit:
+            try:
+                field = json.loads(body or b"{}").get("output")
+                if field:
+                    style, explicit = field, True
+            except ValueError:
+                pass
+    if not explicit and "text/html" in accept:
+        style = "html"
+    return await run_in_threadpool(handle_extraction, body, content_type, style)
 
 
 def _custom_openapi():
