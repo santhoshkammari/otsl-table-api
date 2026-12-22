@@ -1,0 +1,135 @@
+{
+  "summary": {
+    "n": 10,
+    "converged": 10,
+    "errors": 0,
+    "rounds": {
+      "mean": 2,
+      "max": 3
+    },
+    "latency_s": {
+      "min": 82.1,
+      "mean": 247.6,
+      "median": 224.8,
+      "max": 481.8
+    },
+    "accuracy": {
+      "n_scored": 10,
+      "grid_match": 10,
+      "token_match": 8,
+      "text_match_mean": 0.9938
+    }
+  },
+  "results": [
+    {
+      "image": "DOCUMENTS_TOWARDS_FULFILLMENT_OF_PRE_QUALIFICATION_CRITERIA_page_14_table_1.jpeg",
+      "converged": true,
+      "rounds": 2,
+      "elapsed_s": 132.0,
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0
+      }
+    },
+    {
+      "image": "EnquiryCumOfferNCM1813066_page_28_table_1.jpeg",
+      "converged": true,
+      "rounds": 1,
+      "elapsed_s": 157.6,
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0
+      }
+    },
+    {
+      "image": "Declaration-and-Deviation-Sheet_page_2_table_1.jpeg",
+      "converged": true,
+      "rounds": 2,
+      "elapsed_s": 206.2,
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0
+      }
+    },
+    {
+      "image": "Doc_towards_fulfilment_of_Pre_Qualification_Criteria_page_86_table_1.jpeg",
+      "converged": true,
+      "rounds": 2,
+      "elapsed_s": 243.4,
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0
+      }
+    },
+    {
+      "image": "Enquirycumoffertech_page_3_table_2.jpeg",
+      "converged": true,
+      "rounds": 1,
+      "elapsed_s": 82.1,
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0
+      }
+    },
+    {
+      "image": "EnquiryCumOfferNCM1813067_page_19_table_1.jpeg",
+      "converged": true,
+      "rounds": 2,
+      "elapsed_s": 316.8,
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0
+      }
+    },
+    {
+      "image": "PRE-QUALIFICATION-CRITERIA_page_13_table_1.jpeg",
+      "converged": true,
+      "rounds": 2,
+      "elapsed_s": 184.6,
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 0.95
+      }
+    },
+    {
+      "image": "EnquirycumofferNCM1813053_SIGNED_page_13_table_1.jpeg",
+      "converged": true,
+      "rounds": 2,
+      "elapsed_s": 369.5,
+      "score": {
+        "grid_match": true,
+        "token_match": true,
+        "text_match": 1.0
+      }
+    },
+    {
+      "image": "PQCDocuments_page_50_table_1_auGraphyAugmentation_reflectedLightAugmentation_3.jpeg",
+      "converged": true,
+      "rounds": 3,
+      "elapsed_s": 481.8,
+      "score": {
+        "grid_match": true,
+        "token_match": false,
+        "text_match": null
+      }
+    },
+    {
+      "image": "PREQUALIFICAT_page_6_table_1.jpeg",
+      "converged": true,
+      "rounds": 3,
+      "elapsed_s": 302.1,
+      "score": {
+        "grid_match": true,
+        "token_match": false,
+        "text_match": null
+      }
+    }
+  ]
+}
