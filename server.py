@@ -536,9 +536,9 @@ OTSL (arXiv:2305.03393) — drawn table, markdown, and JSON.</p>
      <input type="text" name="image" size="60" style="width:100%"
             placeholder="/abs/path/table.jpeg  or  base64 string"></p>
   <p>Output: <select name="output">
-     <option value="html" selected>html (drawn table)</option>
-     <option value="markdown">markdown</option>
+     <option value="markdown" selected>markdown</option>
      <option value="json">json</option>
+     <option value="html">html (drawn table)</option>
      <option value="all">all</option></select></p>
   <p><button type="submit">Extract</button></p>
 </form>
@@ -614,6 +614,8 @@ class ExtractionRequest(BaseModel):
                           "markdown (body is the markdown table, text/markdown; "
                           "JSON error body when invalid) | html (rendered page) | "
                           "all (json + both renderings)",
+        json_schema_extra={"enum": ["markdown", "json", "html", "all"],
+                           "default": "markdown"},
         examples=["markdown"])
 
 
@@ -664,7 +666,8 @@ def landing():
                               "file": {"type": "string", "format": "binary",
                                        "description": "table crop image file"},
                               "output": {"type": "string",
-                                         "enum": ["json", "markdown", "html", "all"],
+                                         "enum": ["markdown", "json", "html", "all"],
+                                         "default": "markdown",
                                          "description": "output style"}}}},
                       "application/json": {
                           "schema": {"$ref": "#/components/schemas/ExtractionRequest"},
